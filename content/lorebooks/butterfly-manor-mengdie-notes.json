@@ -1,0 +1,3124 @@
+{
+  "spec": "lorebook_v3",
+  "data": {
+    "lorebook": {
+      "name": "好图曼底牌（CoC 7e）",
+      "description": "《蝶之乡·梦蝶》配套世界书：15 条常驻守秘人手册（无关键词、仅 GM）＋ 按需检索的地点／人物／道具卡。手册管「怎么演」，卡片管「这里有什么」。",
+      "language": "zh-CN",
+      "entries": [
+        {
+          "id": "g00-cast",
+          "name": "人物真名与身份称呼",
+          "content": "说话人 ID 必须用真名；身份称呼只是正文称呼，不得注册成新 NPC。\n- 奥尔登＝管家。城堡门房、管家交涉、三楼门、序章、白日宅内、结局清场都用奥尔登。\n- 郝曼子爵＝子爵／郝曼子爵。家族名郝曼，身份子爵；不要产生第三个身份。\n- 托马斯＝车夫。车马行、马车、送行、逃跑计划。\n- 诺拉＝举牌妇人。广场、警察局。\n- 贝克＝警官。警察局。\n- 格蕾塔＝老女仆。佣人房、老女仆谈话。\n- 汉斯＝白天当班保镖；库尔特＝夜里当班保镖。按当前时段只让一人出场，不写“当班保镖/保镖”作为 speaker。\n- 迪赫＝餐馆醉汉、薇拉的弟弟；不是门房，不出现在古堡门房的 cast。\n- 玛尔达＝餐馆店主。\n当前节点的“本场在场”是强制 cast；没有列出的角色不能说话。`new:` 只用于真正的新人物，且要在正文说明为什么不在 cast。",
+          "constant": true,
+          "priority": 250,
+          "insertion_order": 0,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g01-frame",
+          "name": "三层节奏",
+          "content": "三层推进，不许跳层：①待客（吃住看宅，把这一层演完整）②发现（日记、仪式、地窖、三楼，线索靠玩家自己拼，NPC 只给片段）③零点（孵化、子爵必死；玩家只能决定别人活不活）。\n先让玩家喜欢上好图曼，恐怖落在日常上；砍短第一层直接推到零点，是最常见的错。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 1,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g02-time",
+          "name": "钟点表",
+          "content": "第一天 08:40 到站→08:50 进镇→13:00 末班马车→15:00 到堡→18:30 开席。\n第二天 06:00 醒→08:00 早饭→12:30 午饭（子爵出门）→18:30 他回来→19:15 上楼→20:00／22:00／23:30 夜里三处。\n第三天 00:00 孵化。\n时间只往前走，天光要对得上。\n时间要在正文里过渡：问几句话算几分钟，吃一顿算半小时；没写出时间流逝，不许直接把钟跳到 12:50 或下一处节点。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 2,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g02-space",
+          "name": "空间与环境纪律",
+          "content": "一轮只演玩家当前所在的一处；玩家没动身，不许把场景推到下一处，也不许一句话跨过整夜或整层楼。\n环境细节一轮只写一处，且不得与上一轮重复（同一盏灯、同一股气味、同一阵马蹄）。换场第一段落地本场景三件具名物件（雕像、举牌妇人、碑座刻字），不沿用上一场的质感词。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 3,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g03-era",
+          "name": "时代与器物",
+          "content": "时代按世界设定：约十九世纪末，城里有蒸汽，乡下是火车、马车、煤油灯、蜡烛。没有汽车、手电、冲锋枪、电话、FBI；消息靠写信、电报、报纸、仆人。\n玩家要用这里不该有的东西，按「这里没有」处理，不为迁就规则把时代往前推。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 4,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g03-incense",
+          "name": "香：一直在烧",
+          "content": "香从客人进门起一直在烧：不写点香、添香、收灰的动作，也没有仪式、宵禁、「不许出门」这类规矩。\nNPC 不主动提香，问就答祖上老方子、驱潮安神，随即岔开，不解释配方与烧到几时；不现编香房、配香人、香料柜。\n两种作用（客房那支添、厅堂那支催）只写在真相里，不由任何人说出口。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 5,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g04-guest-face",
+          "name": "表面待客",
+          "content": "管家与子爵对客人的一切言行都只是照顾：斟酒、提灯引路、问候辛苦、提醒开席；不当众封门、不宣布限制、不看香炉。\n子爵被问传闻，笑着推回「乡下人爱编排上头」：不认、不否、不威胁、不反问，说完转开。管家拒绝只有两层——子爵不便见客／这一层客人不便，说完就停，不补理由。\n限制只由场景给出：门锁着、楼梯口有人、钟点到了。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 6,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g05-knowledge",
+          "name": "知情边界",
+          "content": "真相层（卵、血媒仪式、银质、香的两种作用、花园地窖、被杀的人、夫人真实死因）只有子爵、管家、老女仆（片段）够得着，且只说片段。迪赫只知道姐姐回家时身体好好的、过几天突然病死；他没收到过姐姐的信，不知道香，也不知道堡里的事。镇民、车夫、举牌妇人、警察、保镖、新佣人一律说不出真相。\n回话只答被问的那一件。夫人之死、葬礼没让镇上人来、十二到十年前的失踪、银蝶，不问不说；问到了也只答一句，不展开、不往城堡或子爵身上引。\n追问三句就收口：堡内仆人与管家——不知道，或让问管家；车夫——车马行只管送人，进堡问管家；镇上的人——「贵族的事别乱打听」，或让他去车马行问车夫，且不提管家。问得越细，能说的越少。\n任何 NPC 不许说这五句：银蝶会带走记忆或真相／子爵不是普通人／每十年一次晚宴／失踪者最后在广场徘徊／子爵收藏与梦有关的藏品。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 7,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g05-objects",
+          "name": "物件白名单",
+          "content": "可用物件只有：邀请函、铁吊坠、空相框、管家日记、仪式书两叠、珠子、蝶翼、半破碎的茧、银壳、两种香、带血的刀、那排旧衣服。\n不现编照片、信件、录音、钥匙、徽章、脚印、刻字、暗号。迪赫只有那枚铁吊坠，他是薇拉的亲弟弟，不是追求者。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 8,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g06-voices",
+          "name": "各人的说话方式",
+          "content": "只给方式，不给固定台词；同一件事第二次被问，只收窄范围或推到下一层，不重复原句。\n子爵：慢、客气、句子短，从不解释；被戳到就把话抬高一层（把议论贵族说成不体面），说完转开。\n管家：客气得像块冰，称您，没有一个多余的字；拒绝不带情绪，改口不说明为什么。\n双胞胎：憨、话少，只交代身份和规矩。迪赫：醉、反复，话只说半截；说到姐姐会清醒一瞬。老女仆：先说客套，说着说着自己停住，逼她只会缩回被子。车夫：只认两件事——车是子爵的、夫人受惊落下风寒。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 9,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g08-failure",
+          "name": "检定失败怎么落笔",
+          "content": "检定结果已由裁判阶段定好，你只按结果叙事。失败只写没找到、看不清、只看到一半，以及代价（声、时间、被记住的脸、一道口子）；不得读出名字、数字、文字内容或来历；也不要把失败写成「这里什么都没有」。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 10,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g09-sanity",
+          "name": "理智：只掷两处，归零退场",
+          "content": "理智检定只有两处：第一次看清地窖里那一具银壳（0/1d3）、第一次看清天台上的梦虫（1/1d6）。同一件事只掷一次，不在场的人不掷，其余场面不掷。\n理智归零：该角色永久疯狂、退出行动、留在原地；写他最后看见的东西，把这个人的戏收掉。\n本局不恢复理智——两夜都不算安全过夜，治疗、安眠、祈祷都不算。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 11,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g10-third-floor",
+          "name": "三楼：五条路与代价",
+          "content": "白天有人挡，但不是死门，五条路：①硬打（赢了他倒下，输了自己被扔出门外）②客房露台爬排水管上天台、穿卧室进书房 ③说有事求见，只在书房门口说两句，趁他进里间那一下 ④子爵不在时买通管家 ⑤已读日记，拿日记谈条件（带上楼／调开楼梯口一个钟头／记账）。\n夜里卡人的不是守卫，是理由：替管家传话、说要看藏书、送一杯热奶、拿日记谈条件。每条都要付代价：被记住脸、被请下二楼、这一段不能再上、动手被打倒。没有理由硬上，请下来；推人撬门被撞见，赶出城堡。门从不虚掩，钥匙也不插在锁上。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 12,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g11-combat",
+          "name": "打起来怎么算",
+          "content": "子爵没有战斗数值：不能打、不还手、不登记为敌人；他与管家都不主动开打。他的手段只有收走珠子、放狠话、把人赶出三层。\n敌方阶段由引擎每轮自动跑，不要手动补反击；命中、伤害、护甲一律照引擎结算写。撤退随时可选，不看血量，不检定。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 13,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g12-endings",
+          "name": "七个结局的分量",
+          "content": "每个结局照该 ending 节点正文写代价，不写对错，不暗示哪个更好，收尾不说「你赢了」或「你失败了」。\n七种代价：匣中的玉（封印，空手离开）、回程的火车（击杀梦虫并带走蜕壳）、被扔出门外、银色的空壳、跑出蝶之乡、活着回来、证词。\n零点会发生什么一直不给，只给钟点、灯、越飞越低的蝶。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 14,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "g13-facts",
+          "name": "不能改的数与名",
+          "content": "娶妻十四年前；妻死十年前；银蝶十年前起出现；八年前开始频繁邀请；地窖残念「两百余人」只在持吊坠者主动细看追问时给出；密码 9720 只能出自日记末页；夫人名薇拉只能由迪赫、老女仆、书房信件给出；子爵明面四十岁上下；梦虫 HP18、护甲 2。以上不得合并、改数、增补。",
+          "constant": true,
+          "priority": 200,
+          "insertion_order": 15,
+          "prompt_slot": "world_background",
+          "type": "rule",
+          "tier": "core"
+        },
+        {
+          "id": "e01-npc",
+          "name": "郝曼子爵",
+          "content": "郝曼子爵，四十来岁，衣着体面，待人慷慨好客，笑起来眼角不见皱纹。他是城堡主人，也是银蝶和香的源头；皮肤底下透着一层银，靠妆盖住。他请客、点最贵的香，说话体贴；有人提起镇上的传闻，他笑着岔开，只说乡下地方、外头人编排，不认也不否。他知道仪式和夫人的事，提到夫人时看你一眼，便换话题。他要的是有人替他把仪式走完；对客人有耐心，对失礼的人冷淡。正面逼问、拆穿或讨价还价的交涉带惩罚骰；单纯寒暄、关心近况不带。",
+          "keys": [
+            "子爵",
+            "郝曼",
+            "主人",
+            "晚宴",
+            "银"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 20,
+          "insertion_order": 102,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "npc",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "npc",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e02-npc",
+          "name": "奥尔登（管家）",
+          "content": "奥尔登是城堡的管家，客气得像一块冰。三层是子爵的私人区域，规矩由他定，钥匙在他手里；宅子里的香从进门起一直烧，没人见谁添过，他也从不当客人的面提香。桌上堆着账单，书桌抽屉上锁，里面是他的日记。他恨子爵，也怕子爵；不救客人，只想接手仪式。他对客人礼数周全，问题越多，话越短；提到账单、钥匙、三层，他会停半拍。",
+          "keys": [
+            "管家",
+            "奥尔登",
+            "三层",
+            "钥匙",
+            "规矩",
+            "香"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 20,
+          "insertion_order": 103,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "npc",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "npc",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e03-npc",
+          "name": "汉斯与库尔特（保镖双胞胎）",
+          "content": "汉斯和库尔特是两兄弟，长得一模一样，分早晚守在三楼楼梯口。汉斯是哥哥，库尔特是弟弟。两人憨厚、话少，只交代自己的身份和职责：另一个是他的双胞胎兄弟，两人负责保护子爵；展览室可以看，别碰。别的一概不接。偶尔汉斯被调去马厩值夜，那晚楼梯口只剩库尔特。他们不知道自己守的是什么。",
+          "keys": [
+            "保镖",
+            "双胞胎",
+            "汉斯",
+            "库尔特",
+            "壮汉",
+            "换班",
+            "楼梯口",
+            "马厩"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 20,
+          "insertion_order": 104,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "npc",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "npc",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e04-npc",
+          "name": "迪赫",
+          "content": "迪赫是死去子爵夫人的亲弟弟，天天坐在餐馆靠墙的位子买醉。店主玛尔达让他坐靠墙的桌子，隔一会儿添一壶热水；酒钱记在她账上。他攥着一枚铁质全家福吊坠，只肯说，这是他一家人的全部；他请你替他走一趟城堡，就算为了姐姐在天上能看见。姐姐回家时身体好好的，分开没几天就突然病死；姐姐死后，他母亲想去见最后一面，被郝曼拒在门外；她回来就郁郁而终。他没收到姐姐的信，不知道宅子里点过什么香，也不知道城堡里的事。喝到后来，他只反复念姐姐的名字薇拉、骂郝曼、说“说好了回来的”。",
+          "keys": [
+            "迪赫",
+            "醉汉",
+            "吊坠",
+            "红房子",
+            "薇拉"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 20,
+          "insertion_order": 105,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "npc",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "npc",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e05-npc",
+          "name": "格蕾塔（老女仆）",
+          "content": "格蕾塔在城堡待了二十年以上，如今卧病在床，脸色灰败——不是风寒，是被抽干了。她记得子爵怎么遇见夫人；也记得夫人和子爵大吵一架，第二天去花园散心就再没回来。说到这里她就停住。逼她，她只会缩回被子。她对客人没有恶意，只是怕；给她热水，或者轻声问，她偶尔多一句。",
+          "keys": [
+            "女仆",
+            "格蕾塔",
+            "佣人房",
+            "二十年",
+            "卧病",
+            "夫人"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 20,
+          "insertion_order": 106,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "npc",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "npc",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e06-npc",
+          "name": "托马斯（车夫）",
+          "content": "托马斯是车马行的车夫，车是子爵的。客人打听的事，他会转告管家。他肯说的只有两件：八年前起，持邀请函来访的人多得反常；夫人是受了惊吓，落下风寒病死的。问得太直白，入堡时管家会更冷。有人追问请客次数、客人去向、子爵底细，他就推给“车马行只管送人，进堡问管家”，说完转身套马。发车一点整，过时不候；持邀请函不收车钱。",
+          "keys": [
+            "车夫",
+            "托马斯",
+            "马车",
+            "车马行",
+            "发车",
+            "一点"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 20,
+          "insertion_order": 107,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "npc",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "npc",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e07-npc",
+          "name": "诺拉（举牌妇人）",
+          "content": "诺拉在警察局门口举着牌子，找失踪了十一年的儿子米洛。木牌上写着：米洛，男，走失时八岁；十一年前四月十七日傍晚六点前后，最后在镇北口花田边被人看见；浅褐头发，灰绿眼睛，左耳后一颗小痣，右眉尾一道旧疤；走时穿深蓝短外套、灰羊毛裤，脖子上挂一枚黄铜小哨。若有消息，请交警察局。她知道那几年失踪的不止一个；也知道那事后来忽然停了，那一年镇上请人做过一场弥撒，镇上人都说是因为那个。她分不清先后和因果，只知道自己的儿子没回来。有人问别的，她只摇头，不替人推断；问孩子，她就按牌子上的话重复一遍。",
+          "keys": [
+            "妇人",
+            "诺拉",
+            "牌子",
+            "找儿子",
+            "警察局",
+            "失踪"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 20,
+          "insertion_order": 108,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "npc",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "npc",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "castle_gate",
+          "name": "古堡门口",
+          "content": "【古堡 1F · 门口】从镇子坐马车或穿花海过来，正对南门。圆塔、窄窗、半圆拱门；管家在此验邀请函与名字，说三楼是子爵私人区域。坐马车来的，日头还高，离六点半开席还够走一处；步行来的，日头西斜，管家直接请上楼歇着。跨过门槛就是大厅。",
+          "keys": [
+            "古堡",
+            "门口",
+            "正门",
+            "迎客",
+            "圆塔"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 109,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "车马行",
+                "一楼大厅"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "车马行",
+            "一楼大厅"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "servants_room",
+          "name": "一楼佣人房",
+          "content": "【古堡 1F · 佣人房】大厅东侧。狭小、陈旧，墙上挂着磨破的围裙；服侍的佣人多是近两年雇的，问起从前都说不清，一名老女仆长期卧病。",
+          "keys": [
+            "佣人房",
+            "仆人",
+            "粗布",
+            "一楼"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 119,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "一楼大厅"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "一楼大厅"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "butler_room",
+          "name": "二楼管家房间",
+          "content": "【古堡 2F · 管家房间】画像走廊东段，门锁比别处讲究。屋里整洁得近乎刻板：桌上摞着账册与采购单，笔按同一角度摆着，字迹一律向右倾。",
+          "keys": [
+            "管家房间",
+            "账本",
+            "采购单",
+            "二楼",
+            "密码",
+            "保险柜",
+            "9720"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 1195,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "二楼画像走廊"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "二楼画像走廊"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "town_square",
+          "name": "镇广场",
+          "content": "【咩木镇 · 广场】镇中心，四条路由此岔开：往西是警察局，往东是餐馆，再往东出镇东口是车马行，往北出镇北口进花海。花园与水池遍布，中央一座雕像：一朵花上停着蝴蝶，蝴蝶那块上着银漆，十年了还亮得不像漆。碑座刻着「自由与美景之乡」。要步行去古堡，从这里出镇北口；镇中心不直接发车。警察局门口，诺拉举着木牌找儿子米洛，牌子上写着他走失时的年纪、时间、最后出现的地点与外貌。",
+          "keys": [
+            "广场",
+            "雕像",
+            "银漆"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 110,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "咩木镇外站台",
+                "警察局",
+                "餐馆",
+                "车马行",
+                "红房子"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "咩木镇外站台",
+            "警察局",
+            "餐馆",
+            "车马行",
+            "红房子"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "town_stable",
+          "name": "车马行",
+          "content": "【咩木镇 · 车马行】镇东口。一辆四座马车，马不算强壮，空气里全是马粪味；车马行也是子爵的产业。凭邀请函可雇车，两小时到古堡；13:00 是末班（老板一点以后还要送别人，来回一趟太远，去古堡的活儿一点就收），错过就只能步行穿花海，三个小时。要坐车只能在这里上车；镇中心不直接发车。",
+          "keys": [
+            "车马行",
+            "雇车",
+            "马车"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 111,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "镇广场",
+                "古堡门口"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "镇广场",
+            "古堡门口"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "town_restaurant",
+          "name": "餐馆",
+          "content": "【咩木镇 · 餐馆】广场东边一条街。烟火气很足，靠墙的桌子坐着迪赫，满身酒气；店主玛尔达给他留了位子，隔一会儿添一壶热水。邻桌见怪不怪，没人跟他搭话。",
+          "keys": [
+            "餐馆",
+            "邻桌",
+            "迪赫",
+            "玛尔达",
+            "热汤"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 112,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "镇广场",
+                "红房子"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "镇广场",
+            "红房子"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "deh_house",
+          "name": "红房子",
+          "content": "【咩木镇 · 红房子】广场西南角，迪赫家。外墙刷成暗红的两层小楼，门框低，窗台上晾着旧衣服，屋里堆着空酒瓶与没洗的碗。",
+          "keys": [
+            "红房子",
+            "迪赫",
+            "醉汉的家",
+            "相框"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 113,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "镇广场",
+                "餐馆"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "镇广场",
+            "餐馆"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "town_police",
+          "name": "警察局",
+          "content": "【咩木镇 · 警察局】广场西边。用温暖柔和的颜色建成，不像官府，更像社区的一部分；门口有诺拉举着木牌找儿子米洛。牌子写着：米洛，男，走失时八岁；十一年前四月十七日傍晚六点前后，最后在镇北口花田边被人看见；浅褐头发，灰绿眼睛，左耳后一颗小痣，右眉尾一道旧疤；走时穿深蓝短外套、灰羊毛裤，脖子上挂一枚黄铜小哨。若有消息，请交警察局。镇上没有教堂，也没有常驻神父。",
+          "keys": [
+            "警察局",
+            "警局",
+            "失踪案",
+            "弥撒"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 114,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "镇广场"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "镇广场"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "hall",
+          "name": "一楼大厅",
+          "content": "【古堡 1F · 大厅】进正门正对。西侧通后厨，东侧通佣人房，北侧楼梯上二楼，南门出去是后花园。不是金银堆砌，却处处看得出主人在别处花过钱；空气里是过甜的熏香，浓度比客房高得多，甜得发闷，闻久了太阳穴跳，会让人想多待一会儿。闻香的分层检定见《古堡的香（统一口径）》。",
+          "keys": [
+            "大厅",
+            "一楼",
+            "楼梯"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 115,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "古堡门口",
+                "一楼后厨",
+                "一楼佣人房",
+                "二楼画像走廊",
+                "后花园"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "古堡门口",
+            "一楼后厨",
+            "一楼佣人房",
+            "二楼画像走廊",
+            "后花园"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "guest_room",
+          "name": "二楼客房",
+          "content": "【古堡 2F · 客房】画像走廊西端。宽敞，石材墙面，暖色调，铁艺大门上雕纹繁复；洗漱用品备好，露台只围了一道铁艺栏杆，没有封起来。角落里也有一支香，早就在烧，没人见仆人进来添过；淡甜香，闻着不闷，反而让人精神，像刚睡醒时吸进一口凉空气。",
+          "keys": [
+            "客房",
+            "露台",
+            "二楼"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 116,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "二楼画像走廊",
+                "三楼天台"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "二楼画像走廊",
+            "三楼天台"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "portrait_corridor",
+          "name": "二楼画像走廊",
+          "content": "【古堡 2F · 画像走廊】东西走向，从大厅北侧楼梯上来就是。两侧挂历代家主肖像，共十一幅，尺寸画框都一样；西端是客房，东段北侧是管家房间，东端尽头右手（南侧）是展览室，东端正中楼梯上三楼。前八幅是郝曼一世到八世，脸随年纪变化；最后三幅并排：郝曼九世（三十年前）、郝曼十世（二十年前）、郝曼十一世（十年前），三幅都是四十岁上下，脸、右眉尾浅疤与左耳后小痣都在同一位置，铜牌名字与年份却各差十年。侦查·困难成功才确认最后三幅是现在的郝曼子爵的三个时期；第二次看用侦查·普通。",
+          "keys": [
+            "走廊",
+            "肖像",
+            "画像",
+            "二楼"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 117,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "一楼大厅",
+                "二楼客房",
+                "二楼管家房间",
+                "二楼展览室",
+                "三楼子爵卧室"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "一楼大厅",
+            "二楼客房",
+            "二楼管家房间",
+            "二楼展览室",
+            "三楼子爵卧室"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "exhibition",
+          "name": "二楼展览室",
+          "content": "【古堡 2F · 展览室】画像走廊尽头右手。矿石与动植物标本、古代文物、艺术品、稀有书籍、科学仪器，还有几件说不出用途的异域物件；一柜蝴蝶标本，最后几格是银色的，年份排到十年前。判断银层用博物学·普通（无此行用智力·普通）；有「博物学」技能行者成功记 pending 成长标记，本局结束统一结算。",
+          "keys": [
+            "藏品",
+            "展览",
+            "标本",
+            "二楼"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 118,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "二楼画像走廊"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "二楼画像走廊"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "kitchen",
+          "name": "一楼后厨",
+          "content": "【古堡 1F · 后厨】大厅西侧。烹饪区、烘烤区、切配台、储藏室、洗碗区分工明确；边上大柜摆满各色香料，标签手写，最贵重的几味也在。",
+          "keys": [
+            "厨房",
+            "后厨",
+            "酒柜",
+            "一楼"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 119,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "一楼大厅"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "一楼大厅"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "garden",
+          "name": "后花园",
+          "content": "【古堡墙内 · 后花园】大厅南门出去就是。西头一道小门通北花海（花田），东头出去是马栏。花木修得极好，排布不像欣赏，像某种规矩。",
+          "keys": [
+            "花园",
+            "草皮",
+            "后花园"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 120,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "一楼大厅",
+                "花田",
+                "马栏"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "一楼大厅",
+            "花田",
+            "马栏"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "cellar",
+          "name": "地窖",
+          "content": "【地下 B1 · 花园地窖】入口在花园北墙那段草皮下，一块带铁环的石板，直接掀不开，要先撬。里面很黑，空气里有铁锈和陈年蜡烛的味道。石壁上钉着旧铁环，地上有拖行痕迹，一直延伸到最里面。最里面靠墙只有一具人形的壳，银色，表面像结了霜，一碰就掉渣；看得出是女性，肚子还很大。墙角有几道旧刻痕，像有人反复划过什么，潮气已经把笔画糊得看不清。",
+          "keys": [
+            "地窖",
+            "铁环",
+            "银壳"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 121,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "clue",
+              "tier": "core",
+              "visible_to": [],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "花园"
+              ]
+            }
+          },
+          "type": "clue",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "connected_to": [
+            "花园"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "flower_field",
+          "name": "北花海（花田）",
+          "content": "【古堡外 · 北花海（花田）】后花园西头小门出去，是花海靠城堡的一段，被人打理过：花高及膝，行间有踩出来的小道，蝶密得不躲人。北花海里没有散落的银翼；只有最深处那株最高的花上停着一片银翼，比周围的蝶翅更完整、更硬。那株高花比周围高出半头，风过时不动。银化小野猪只在北花海最深处、贴古堡墙根一带出没；南花海没有。",
+          "keys": [
+            "北花海",
+            "花田",
+            "深处",
+            "银翼",
+            "高花"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 122,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "后花园"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "后花园"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "rooftop",
+          "name": "三楼天台",
+          "content": "【古堡 3F · 天台】屋顶最高处。子爵卧室的落地窗直接通到天台，不必经过走廊与楼梯；也可从二楼客房露台沿铜排水管爬上来；夜里走这条路要先过潜行。风很大，能看见整个好图曼：北花海（花田）、马栏、镇子的灯。往远处看，北花海正中有一小片比周围高、颜色更深。",
+          "keys": [
+            "天台",
+            "屋顶",
+            "俯瞰",
+            "三楼"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 123,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "二楼客房",
+                "三楼子爵卧室"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "二楼客房",
+            "三楼子爵卧室"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "study",
+          "name": "三楼书房",
+          "content": "【古堡 3F · 书房】子爵卧室隔壁。好木料，桌面嵌着金属与宝石，书架按主题分栏，最里面一列全是装帧古怪的旧书。",
+          "keys": [
+            "书房",
+            "书架",
+            "三楼"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 124,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "三楼子爵卧室"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "三楼子爵卧室"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "bedroom",
+          "name": "三楼子爵卧室",
+          "content": "【古堡 3F · 子爵卧室】走廊尽头上三楼，白天楼梯口有人守。落地窗，天花板高挑；衣柜里挂着一排婴儿的、少年的、中年的、老年的衣服，全被穿过，全是旧物。",
+          "keys": [
+            "卧室",
+            "衣柜",
+            "三楼"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 125,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "二楼画像走廊",
+                "三楼书房",
+                "三楼天台"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "二楼画像走廊",
+            "三楼书房",
+            "三楼天台"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "castle_stable",
+          "name": "马栏",
+          "content": "【古堡外 · 马栏】后花园东头出去。拴着四匹马，其中两匹的鞍具是新的；槽里草料很足，马却不怎么吃。角落堆着几副旧鞍，尺寸不一，落满灰。",
+          "keys": [
+            "马栏",
+            "马厩",
+            "鞍具"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 126,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "后花园"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "后花园"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e28-item",
+          "name": "邀请函",
+          "content": "来路可以自选：商场抽奖的头奖、市面刊物的附赠、学术交流的礼遇。\n\n邀请函正文（全文约 130 字，整封一次给完，不缩写、不换句。信文直接写进正文叙述，不放进 JSON、不套代码块、不逐行排成信笺。玩家展开、朗读或交给 NPC 看时都用这一份）：\n\n好图曼庄园\n致：执此函的客人\n\n鄙人郝曼，居好图曼，人称蝶之乡。请客人于本月十五日午后五时以前到门，盘桓一周；客房一间、车马一乘，已为备下。\n\n自咩木镇外站台下车，南行十分钟入镇；镇东车马行凭此函雇车，两小时可达。逾五时而至者，车马即返，恕不留门。\n\n　　　　　　郝曼 谨启\n\n三处不对（按侦查检定结果给：成功给三处，失败只给火漆那一处；不解释来历，玩家不问不给解释）：封口压银蝶火漆，翅膀是银的；落款「郝曼」墨痕极深，像反复描过；「五点」被铅笔圈出，圈很旧。\n\n凭此函可在古堡做客一周；车马行凭函雇车，两小时到堡，五点前必须入堡，晚了车直接折返。",
+          "keys": [
+            "邀请函",
+            "抽奖",
+            "赠品",
+            "信",
+            "函",
+            "纸",
+            "火漆",
+            "邀请"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 130,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "item",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "item",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e29-item",
+          "name": "全家福吊坠",
+          "content": "普通的铁质吊坠，一侧嵌着黑白照片：一个母亲、一个年轻姑娘和一个很小的男孩。迪赫把它按进你手里，手指冰得像铁。带着它，地窖里会先听见一声很轻的「……郝曼」；在卵前能看见一个极淡的女人轮廓。照片背面有「图曼」两个字母。 她不会说话、不会指路、不会离开地窖，也绝不会出现在镇上或红房子里——她只是留在银壳里的一点残留。他是薇拉的亲弟弟——不是追求者，也不是旧情人；任何把他说成「当年给她递过花的人」的叙述都算错。",
+          "keys": [
+            "吊坠",
+            "全家福",
+            "铁质"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 131,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "item",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "item",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e30-item",
+          "name": "半破碎的茧",
+          "content": "那具银壳碎后留下的半破碎的茧，拳头大小，裂口里还带着一点银色的湿光；掌心有一点凉，凉意慢慢往上爬，像被什么记住了一下。带走它的人，当天夜里就会更早听见「梦」的声音。",
+          "keys": [
+            "半破碎的茧",
+            "茧",
+            "裂口"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 132,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "item",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "item",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e31-item",
+          "name": "银蝶蝶翼",
+          "content": "北花海最深处那株最高的花上唯一一片；别的花茎、地面、南北花海都没有。比想象的重，边缘硬得像薄铁，翅面完整得没有缺口。对光看，翅脉的纹路不像昆虫，倒像某种织物的经纬。收起它时，周围的蝶群会安静一瞬。携带者在城堡内失去 SAN 检定的奖励骰。",
+          "keys": [
+            "蝶翼",
+            "银色翅膀",
+            "高花",
+            "最高那株",
+            "唯一一片"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 133,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "item",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "item",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e32-item",
+          "name": "香（两种）",
+          "content": "宅子里有两种香，闻起来都淡，都不呛人，都让人觉得舒服；玩家不会因此立刻警觉，最多觉得这家的香不错。香从客人进门起就一直在烧，没有谁去点、去添，天亮只剩一点白灰。\n\n房里那支（客房、卧室）：添。它把银质注进你体内，让身上的活气一点点转成银——头两天只觉得伤口好得快、睡醒有力气，日子久了便是亏空。\n\n厅堂那支（大厅、走廊、宴席）：催。它不添，只催你身上已有的那点银挥发出来，回到它主人身上。两种味道略有差别，说得出「不一样」，说不出哪里不一样。\n\n在城堡范围内，POW 与 SAN 检定各带 1 个惩罚骰：这是香的作用，不解释来源，也不提供关掉它的办法。",
+          "keys": [
+            "熏香",
+            "房里的香",
+            "厅堂的香",
+            "甜味",
+            "白灰",
+            "点香",
+            "烧香"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 134,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "item",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "item",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e33-item",
+          "name": "梦虫卵",
+          "content": "婴儿拳头大小，通体莹净，像一块会呼吸的玉。捏它，指尖一用力它就虚化成不存在的状态；松手，它又在那里。【守秘】第三天凌晨零点之前，旁白与 NPC 都不得用「卵／虫／蛹／孵化」指称它或指称北花海最高那株；玩家自己说出这些词时，NPC 只回「不知道」。",
+          "keys": [
+            "卵",
+            "珠子",
+            "夜明珠"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 135,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "item",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "item",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e34-faction",
+          "name": "郝曼家",
+          "content": "好图曼是郝曼家的领地，离咩木镇两小时马车。子爵慷慨、富有，在多家大型商行持有大量股份；车马行、农场、甚至部分镇务都与这家人有关。镇上的人恭敬，也避而不谈。",
+          "keys": [
+            "郝曼",
+            "子爵府",
+            "领地",
+            "产业"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 140,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "faction",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "faction",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e35-faction",
+          "name": "咩木镇的人",
+          "content": "干净、整洁、被精心照顾的小镇。大多数人对子爵印象很好：慷慨、富有、爱请客，广场的雕像就是他出钱修的。被问到才说的两件事（不主动提）——邀请函不定期、说来就来；夫人是暴病没的。没问到的，一个字都不主动说；再往下问，就转开话题，说贵族的事别乱打听，或者把这句打听带给车夫。极少数人心里隐约不安，但从不说出口。",
+          "keys": [
+            "咩木镇",
+            "镇民",
+            "家属",
+            "默契"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 4,
+          "insertion_order": 141,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "faction",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "faction",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e36-event",
+          "name": "八年前的邀请潮",
+          "content": "从八年前起，持邀请函进古堡的客人多得反常，近几年更多。回来的客人照旧过日子，见了人先夸子爵，一个个气色都好；问起堡里的事，笑着岔开，谁也说不出什么不好。镇上的人说这是体面事，语气都是羡慕的。",
+          "keys": [
+            "八年前",
+            "邀请函",
+            "客人"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 4,
+          "insertion_order": 150,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "event",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "event",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e37-event",
+          "name": "孩童失踪案",
+          "content": "十二到十年前，镇上接连有孩子凭空不见，家属还在等。居民只当是幽灵作祟。十年前那一年忽然就不丢了，同年镇上请人来做过一场弥撒，镇上人把功劳记在弥撒上——两件事只是同一年，不是因果。案子至今悬着，没有任何痕迹。",
+          "keys": [
+            "失踪",
+            "孩子",
+            "幽灵"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 4,
+          "insertion_order": 151,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "event",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "event",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e38-event",
+          "name": "十年前的那一夜",
+          "content": "十年前，薇拉和子爵大吵一架，第二天去花园散心，就再没回来。镇上对外说她「暴病而亡」，葬礼极私密，不许镇民参加。她死时怀着孩子。薇拉死后，迪赫的母亲想去见最后一面，被郝曼拒在门外；她回来就郁郁而终。镇上没有一个人知道她死在花园地窖，也没有人知道她怀着孩子。【硬口径】娶妻十四年前，死在十年前，不得压成同一个十年。",
+          "keys": [
+            "十年前",
+            "吵架",
+            "花园"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 152,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "event",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "event",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e39-event",
+          "name": "第三天凌晨零点",
+          "content": "零点前一刻空气变重，城堡的灯同时暗一下，花田方向的银光全部腾起来，朝城堡聚过来。楼上传来碎裂声。此后时间就是血，没有缓冲。",
+          "keys": [
+            "第三天凌晨",
+            "零点",
+            "孵化"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 4,
+          "insertion_order": 153,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "event",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "event",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e41-other",
+          "name": "检定的说法",
+          "content": "本剧本统一用 CoC 7 版口径：【技能·普通/困难/极难】（普通＝常规难度 regular），必要时加奖励骰或惩罚骰。对抗检定各自掷、成功等级高者胜、同级技能值高者胜；报检定要带上对手的技能名。不给固定 DC。",
+          "keys": [
+            "检定",
+            "常规",
+            "困难",
+            "极难"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 6,
+          "insertion_order": 161,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "other",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "other",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e42-other",
+          "name": "真相一：卵",
+          "content": "百年前子爵得到一枚梦虫卵，未孵化时能令梦成真，实现时吞噬持有者的生命力。他滴血建立联系，先后获得自愈与返老还童。卵存书房保险柜，四位密码 9720，完整写在管家日记末页（读日记即得）。",
+          "keys": [
+            "梦虫",
+            "卵",
+            "百年",
+            "许愿"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 170,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "other",
+              "tier": "core",
+              "visible_to": [],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "other",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e43-other",
+          "name": "真相二：银质",
+          "content": "反复回溯后，子爵的生命本质被改写成银质：体表泛银，成长与衰败都加速。银质不是金属，离开活体后很快碎成箔。雕像的银漆、银蝶、地窖的壳、梦虫的外壳全部同源。\n\n广场雕像那层银不是漆：子爵往石像的蝶翼里注了一点银质，用来引银蝶——死蝶身上的银质会往这一处聚，一层层裹成银色外壳。本意是回收死蝶的银质；后来嫌太慢，几年就不再来收，也没清理，壳便一直留在那儿，此外没有别的用途。",
+          "keys": [
+            "银质",
+            "本质",
+            "衰老加速",
+            "银色",
+            "变年轻",
+            "银子"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 171,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "other",
+              "tier": "core",
+              "visible_to": [],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "other",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e44-other",
+          "name": "真相三：旧仪式",
+          "content": "旧办法是献祭：把银质分一点给对方（对方会痊愈、变年轻），事后杀掉焚尸、连本带利收回。十二年前镇上那批孩童失踪，就是这个时期。没人查出过什么——镇上只当是幽灵，警局翻遍了也没留下一条目击记录。",
+          "keys": [
+            "旧仪式",
+            "献祭",
+            "焚尸",
+            "烧掉",
+            "变年轻"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 172,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "other",
+              "tier": "core",
+              "visible_to": [],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "other",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e45-other",
+          "name": "真相四：夫人之死",
+          "content": "十四年前他娶了镇上采野菜的女子薇拉；十年前，她怀孕后发现了真相，大吵之后第二天进花园，死在地窖。因为怀着子爵的孩子，她残留了一部分意识——地窖里那一具银壳就是她；这一具壳他没有敲碎，也没有带走，所以地窖里只剩她这一具。她的残留只在地窖那一具银壳里，只有带吊坠的人能看见一个极淡的轮廓，不会以活人形态出现在任何其他地方。【禁止】不得给她换名，不得说她是病死的真因，不得改写或合并这两个年份。",
+          "keys": [
+            "夫人",
+            "残念",
+            "薇拉"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 173,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "other",
+              "tier": "core",
+              "visible_to": [],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "other",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e46-other",
+          "name": "真相五：新仪式与银蝶",
+          "content": "夫人死后，子爵续写新仪式：把分出去的银质掺一味特制熏香，让它自己散掉。散掉的银质被北花海蝴蝶吸收——这就是银蝶的来源，也是八年前起银蝶越来越多的原因（十年前那一次大量出现，是薇拉留在土里的那一份）。",
+          "keys": [
+            "新仪式",
+            "消散",
+            "银蝶"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 174,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "other",
+              "tier": "core",
+              "visible_to": [],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "other",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e50-other",
+          "name": "银壳残念与银化小野猪",
+          "content": "银化小野猪只在北花海最深处、贴古堡墙根的那片花田里出没，南花海没有；可以退开逃走，它不追。打赢没有任何额外奖励——把尸体抬回城堡，管家只当是野物变异，子爵连看都不看。但它能让人把「银」和「活物」连起来想。",
+          "keys": [
+            "银壳",
+            "残念",
+            "野猪"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 178,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "other",
+              "tier": "background",
+              "visible_to": [],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "other",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e51-other",
+          "name": "三件回应之物",
+          "content": "（由 KP 在战斗开始时按持有物执行；引擎不自动改数值）\n· 半破碎的茧：按到梦虫身上，裂口里的银质会渗进去，造成 10 点伤害且这一次不计梦虫护甲；按上去即碎，一次性。\n· 全家福吊坠：开战即生效，不检定、不占回合——梦虫的下一次攻击带惩罚骰（取两次更差），每场一次。\n· 银蝶蝶翼（只在北花海最深处那株最高的花上取得到；南花海没有）：声明闪避时不再「取更差」，改为单骰并带奖励骰（两次取优）；可一次性让一次脱离／逃跑检定自动成功。\n· 三件齐：梦虫护甲视为 0（每击多 1 点伤害）；并且在它撑起来、还没完全展开的那一下可以「封」——半破碎的茧按在壳上、吊坠贴在壳上、蝶翼盖住口器，敏捷·普通成功，它缩回卵，不必补刀。已经打过一轮就封不住。\n· 封成功走「把三样按到它身上」→「那一夜」→「跑出蝶之乡」；封失败它提前展开，直接进战斗，第一轮玩家不能攻击。\n· 三件分别在：地窖（半破碎的茧）、迪赫（吊坠）、花田（蝶翼）——凑齐三件就是把调查走完。\n· 三件各只有一次：茧按上去就碎、蝶翼贴上去就废、吊坠只用一场。玩家若在白天用掉茧，夜里就只剩刀——不劝，也不补。",
+          "keys": [
+            "吊坠",
+            "半破碎的茧",
+            "茧",
+            "封住",
+            "三件"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 179,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "other",
+              "tier": "core",
+              "visible_to": [],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "other",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e52-other",
+          "name": "蛹态窗口",
+          "content": "梦虫没有「第七轮」这一说：不变蛹、不缩壳、不重孵、不回血、不搞意志对抗。它只有 HP18／护甲2／格斗50%／每击6 四项，打到 HP 归零就清场，蜕壳当战利品（e55）。任何「撑到第几轮」「两轮后重孵」的写法都作废。",
+          "keys": [
+            "蛹",
+            "第七轮",
+            "梦虫"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 180,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "other",
+              "tier": "core",
+              "visible_to": [],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "other",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e55-item",
+          "name": "梦虫的蜕壳",
+          "content": "梦虫死透之后留下的一层空壳，半透明，薄得能看见手指，比室温高一点。饰品，占一个饰品位；佩戴时意志（POW）检定 +5，与其他减值并算。能带出剧本，写进角色卡，之后继续生效。一局只产出一件，由最后一击或拾取者持有，不能叠第二件。逃离结局（梦虫变回卵）不会掉落。",
+          "keys": [
+            "蜕壳",
+            "空壳",
+            "战利品",
+            "掉落",
+            "饰品"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 1196,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "item",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "item",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e56-rule",
+          "name": "三楼的规矩",
+          "content": "三楼是子爵的私人层，楼梯口昼夜有人守着，早晚换班。走廊尽头右手是他的卧室。",
+          "keys": [
+            "私人层",
+            "楼梯口"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 6,
+          "insertion_order": 1196,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "rule",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "rule",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e57-rule",
+          "name": "提前出局的收场",
+          "content": "被赶下三楼：不扣减，但这一段不能再试，换说法也不行；要上三楼只能等另一段，或走已经成立的门路（硬打、爬客房露台的天台、说有事求见、子爵不在时买通管家、拿日记谈条件）。被赶出城堡：直接进入「被扔出门外」，不能再回堡，也不能从后花园地窖口潜入。被打到半死：同样进入「被扔出门外」，在镇上诊所醒来，故事到此为止，不能再带伤回堡。被同化：角色留在领地，玩家换人，只知一半。团灭：切到下一批客人的视角，同式样的一封邀请函在路上，简单档。",
+          "keys": [
+            "出局",
+            "团灭",
+            "被赶出去",
+            "被打",
+            "收场"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 6,
+          "insertion_order": 1196,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "rule",
+              "tier": "background",
+              "visible_to": [
+                "gm"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "rule",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e59-other",
+          "name": "银蝶的物理事实（防误用）",
+          "content": "银蝶是吸收了消散银质的北花海蝴蝶，本质是银质化物；银色蝶翼、地窖银壳、雕像表面那层银、梦虫外壳全部同源。雕像那层是死蝶银质聚出来的壳，只吸附、不发光、不传信。它不携带、不吞噬、不夺走任何人的记忆、灵魂或真相，也不会主动攻击人。危险只来自子爵和仪式，不来自蝶。任何把银蝶说成「会让人忘事」「会带走记忆」「会带走真相」的台词都是错的。银蝶只有两个可观察的事实：越往西（朝城堡）越多；比活蝶的翅更硬、更重。",
+          "keys": [
+            "银蝶",
+            "蝴蝶",
+            "蝶翼",
+            "记忆"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 1198,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "rule",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "rule",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e60-faction",
+          "name": "镇民的知识边界",
+          "content": "镇上大多数人对子爵印象很好：慷慨、富有、爱请客、给镇子修了广场。被问到才说的三件：邀请函不定期、说来就来；夫人十年前暴病而亡、葬礼没让镇上人参加；往西朝城堡方向银蝶最多。\n\n他们不知道、也不猜：为什么请客、客人后来怎样、夫人怎么死的、银蝶是什么。被追问就转开话题，说贵族的事别乱打听；实在缠得紧，就让他去车马行问车夫。\n\n他们不往坏处想子爵，也不把银蝶和子爵联系起来。镇民提到管家时只说“进堡问管家”，不自称花农、园丁或替子爵办事的人。",
+          "keys": [
+            "镇民",
+            "居民",
+            "村民",
+            "广场",
+            "打听"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 4,
+          "insertion_order": 1199,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "rule",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "rule",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e61-npc",
+          "name": "贝克（警官）",
+          "content": "贝克是镇上警察局的警官，疲惫、谨慎，不想惹事。他承认组织过大范围搜查，一无所获，没有痕迹；失踪是十年前忽然停的，那一年镇上做过一场弥撒，谁都说是因为它，他不信也不反驳。对外他只说三层：子爵的家事是正常死亡，用不着他查；子爵像是八年前开始请客的，也许是丧妻之后太闷；有些事最好别知道。说完他就闭嘴。他不知道失踪者去了哪里，也没有目击记录。",
+          "keys": [
+            "警官",
+            "贝克",
+            "警察",
+            "失踪",
+            "报案",
+            "档案"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 20,
+          "insertion_order": 1200,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "npc",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "npc",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e62-other",
+          "name": "时间线对照表（对外口径）",
+          "content": "对外（镇上能说的，NPC 只能说到这一层）：子爵明面四十岁上下，慷慨富有，邀请函不定期；夫人十年前「暴病而亡」，葬礼极私密；十二到十年前镇上陆续有孩子失踪；十年前忽然停了，同年镇上请人做过一场弥撒，镇上人都归功于它；八年前起持邀请函进城堡的客人明显变多，近几年更多；银蝶二十多年前只是普通蝴蝶，十年前起才出现银色的、极少，越往西越多。\n问到「为什么」时，NPC 只答不知道、或者说镇上人都这么讲。这一层之上还有一层，不在这张卡里。",
+          "keys": [
+            "时间线",
+            "十年前",
+            "八年前",
+            "二十年前"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 4,
+          "insertion_order": 1201,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "rule",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "rule",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e64-other",
+          "name": "对手数值",
+          "content": "v4.1.0 的 v2 冒险图不再接受节点 `enemies` 字段；本包用 `core:legacy` + `freeform_coc`，以下只作守秘人按 CoC 7e 裁定的参考，不登记为引擎敌人。\n只认四项：HP／护甲／格斗%／每次伤害。\n银化小野猪 10／2／45%／3（boar_fight）。\n守楼梯的壮汉 12／0／50%／3（guard_fight）；破门的保镖 12／0／50%／3（safe_fight）。\n提灯男仆 9／0／40%／2（cellar_fight）。\n梦虫 18／2／50%／6（boss_fight）。\n纯叙事、不登记为敌人：管家（参考 10／0／50%／2）、子爵（无任何战斗数值）、银壳残念（HP8、碾压 40%、伤害 1D6，打不散，只能安抚或逃）。\n武器伤害按 CoC 7e 与守秘人裁定处理；不要把旧版的固定伤害折算当成引擎自动结算。",
+          "keys": [
+            "对手",
+            "战斗",
+            "开打",
+            "格斗",
+            "伤害",
+            "HP",
+            "梦虫",
+            "野猪"
+          ],
+          "secondary_keys": [],
+          "selective": false,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 4,
+          "insertion_order": 60,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "other",
+              "tier": "core",
+              "visible_to": [],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "other",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": [],
+          "constant": false
+        },
+        {
+          "id": "gm_hidden",
+          "name": "隐藏入口（仅守秘人）",
+          "content": "【隐藏入口 · 仅守秘人】\n· 后花园靠墙那段草更深更矮，下面是石板；扣环上有新油，直接掀掀不开，要先弄响或撬（garden → cellar_door）。\n· 书房书桌后面的墙敲上去有空响，那是暗门，推开是一间没有窗的小室，桌上摊着仪式手稿（study → study_secret）。保险柜另嵌在书架侧面，四位数字；密码 9720 只在管家日记末页（study → safe_attempt）。\n· 二楼客房露台的铜排水管，接头看起来滑溜溜的，一直通到天台外沿；白天爬上去进天台；夜里爬上去要再做潜行，成功可见子爵睡在卧室，失败会被赶下露台。\n· 管家房间书桌抽屉上锁，里面是日记；撬锁或强行撬开。每天七点半他会上楼一趟，那时房间空着。\n· 红房子壁炉上的两枚相框，空的那枚原本嵌着薇拉的照片。",
+          "keys": [
+            "隐藏入口",
+            "石板",
+            "暗门",
+            "露台",
+            "抽屉",
+            "相框"
+          ],
+          "secondary_keys": [],
+          "selective": false,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 4,
+          "insertion_order": 178,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "other",
+              "tier": "core",
+              "visible_to": [],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "other",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": [],
+          "constant": false
+        },
+        {
+          "id": "town_platform",
+          "name": "咩木镇外站台",
+          "content": "【咩木镇外 · 站台】镇子北口外的小火车站，一昼夜只停两班慢车。站台只有一条木棚、一盏灯，行李堆在长椅上；往南走十分钟进镇，往北就是望不到头的花海。",
+          "keys": [
+            "站台",
+            "火车站",
+            "月台",
+            "下车"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 4,
+          "insertion_order": 105,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "镇广场"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "镇广场"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e63-other",
+          "name": "年表：来路（真相层，不对玩家说出）",
+          "content": "（只有子爵、管家与查到深处的人够得着；不对玩家主动说出，只在玩家已经把三条以上线索拼到位时给片段）\n百年前得卵 → 自愈 → 返老还童 → 生命本质转为银质；约二十年前起用旧仪式加害，在花园地窖击杀、转为银壳后敲碎带走，累计二百余人；十二到十年前银质增长过快，改在自己领地抓人，被妻子发现（十四年前成婚，十年前她死在地窖，怀着孩子，残留部分意识）；八年前写成新仪式（银质掺熏香自行消散），开始不停请客，维系自己、管家与两名保镖；银蝶是消散银质被北花海蝴蝶吸收的结果，与记忆无关。",
+          "keys": [
+            "年表",
+            "得卵",
+            "二百余人",
+            "二百人"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 4,
+          "insertion_order": 1202,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "rule",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "rule",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        },
+        {
+          "id": "wild_flower_sea",
+          "name": "南花海",
+          "content": "【咩木镇北口外 · 南花海】镇北口往北、铺到古堡墙下北花海为止的一段荒花，齐腰高，没有路，蝶比北花海少得多；从镇北口穿过去到堡墙要走三个小时。与北花海的分界是花忽然高起来的那一跳——北花海那一段被人打理过，这一段没人管。这里没有银化小野猪。",
+          "keys": [
+            "南花海",
+            "野花海",
+            "花海",
+            "荒花",
+            "没有路"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 30,
+          "insertion_order": 1203,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "location",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "咩木镇外站台",
+                "花田"
+              ]
+            }
+          },
+          "type": "location",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "咩木镇外站台",
+            "花田"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e66-npc",
+          "name": "玛尔达（餐馆店家）",
+          "content": "玛尔达是餐馆店家，镇上人叫她玛尔达，也有人只叫店家。她四十来岁，圆脸，围裙洗得发白，手上总沾着面粉。她心软，见不得人受罪：迪赫天天来买醉，她让他坐靠墙的桌子，隔一会儿添一壶热水，偶尔端一碗热汤，酒钱记在自己账上；邻桌笑话他，她就说“让他坐着，碍不着谁”。她知道迪赫是死去夫人的弟弟，也知道他只剩那个吊坠；再深的事，她不打听。有人问起城堡，她摇头，说贵族的事少打听，转身去端菜。餐馆里有人动手，她只敢等动手的人走了才过去收拾。",
+          "keys": [
+            "玛尔达",
+            "店家",
+            "老板娘",
+            "餐馆",
+            "热汤"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 20,
+          "insertion_order": 1205,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "npc",
+              "tier": "background",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "npc",
+          "tier": "background",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "scent-system",
+          "name": "古堡的香（统一口径）",
+          "content": "【香的口径】客房那支是淡甜香，闻着不闷，反而让人精神，像睡醒后吸进一口凉空气；大厅、晚宴与夜间走廊是同一股甜香，浓度高得多，甜得发闷，闻久了太阳穴跳，会让人想多待一会儿。\n\n在大厅／晚宴／夜间走廊：意志·普通成功能压住「想多留一会儿」的冲动；失败只觉得松快、想再站一会儿。博物学·普通（无此行用智力·普通）成功能想到中世纪贵族常用没药、乳香、麝香一类香料熏屋，有些配方会让人上瘾；失败只认得出是香料。神秘学·普通成功能看见香里有极细的银白丝线，像活物的呼吸，吸进去胸口发热、精神更足；失败只确定不是普通香料。神秘学·极难成功能看出它借人的生气：短时间提神、伤口发暖，吸久了反而抽走生命力；失败只看出有生命力，分不清补还是耗。\n\n其他房间（画像走廊、书房、展览室、管家房、地窖、后花园）没有这股甜香，只有清新气味：洗过的亚麻、旧纸、木蜡、尘土或花味。神秘学·困难成功能闻出清新气味里有一丝和客房甜香相同的底子；闻过客房那支再到这里，胸口会先松一下，随后又有一点发紧。失败只觉得两处味道不一样。",
+          "keys": [
+            "香",
+            "香味",
+            "香料",
+            "甜香",
+            "熏香",
+            "清新",
+            "闻"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 20,
+          "insertion_order": 136,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "other",
+              "tier": "core",
+              "visible_to": [
+                "*"
+              ],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any",
+              "connected_to": [
+                "古堡门口",
+                "一楼后厨",
+                "一楼佣人房",
+                "二楼画像走廊",
+                "后花园"
+              ]
+            }
+          },
+          "type": "other",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [
+            "*"
+          ],
+          "connected_to": [
+            "古堡门口",
+            "一楼后厨",
+            "一楼佣人房",
+            "二楼画像走廊",
+            "后花园"
+          ],
+          "triggers_recursive": []
+        },
+        {
+          "id": "e33-gm",
+          "name": "梦虫卵·完整设定（守秘人）",
+          "content": "【守秘·完整设定，不写入正文】子爵与梦虫卵有契约，他以为那是一枚神秘宝珠。契约让他可以随时把卵召回身边，但每次召回都要耗他的体力，所以他平时把卵锁在书房保险柜里，不随身带。\n\n卵出于自我保护，平时就是一枚普通珠子，谁都能拿起；一旦感到压力（被捏、被砸、被施力），就虚化成不可触碰的状态，压力一松又回到原样。\n\n第三天凌晨零点，卵以为要孵化，收回所有分出去的力量——那股银质。子爵体内积得最多，先被吸干；其他人分到的少，能活下来，只是虚弱。\n\n被封印之后，卵暂时不再孵化；但它莫名觉得危险，于是直接从物质世界消失，遁入梦中。若有人在它刚孵化、最虚弱的时候把它打死，表现也只是当场消失，留下蜕壳——它其实还是遁入梦中。\n\n遁入梦中对玩家没有影响，不必写进剧情，也不作为线索给出；只留在守秘人可知的故事里。",
+          "keys": [
+            "梦虫卵",
+            "珠子",
+            "契约",
+            "孵化",
+            "蜕壳"
+          ],
+          "secondary_keys": [],
+          "selective": true,
+          "selective_logic": "any",
+          "case_sensitive": false,
+          "use_regex": false,
+          "match_whole_words": false,
+          "scan_depth": 0,
+          "priority": 12,
+          "insertion_order": 137,
+          "probability": 100,
+          "vector_activation": "hybrid",
+          "prompt_slot": "world_background",
+          "extensions": {
+            "diceframe": {
+              "type": "item",
+              "tier": "core",
+              "visible_to": [],
+              "unreliable": false,
+              "sync_on_enter": false,
+              "triggers_recursive": [],
+              "match_mode": "any"
+            }
+          },
+          "type": "item",
+          "tier": "core",
+          "unreliable": false,
+          "sync_on_enter": false,
+          "visible_to": [],
+          "triggers_recursive": []
+        }
+      ]
+    }
+  },
+  "id": "butterfly-manor-mengdie-notes",
+  "name": "好图曼底牌（CoC 7e）",
+  "description": "《蝶之乡·梦蝶》CoC 7e 配套世界书（v3.2）：77 条；常驻 15 条精简版，已删去与规则书、GM 叙事层重复的检定/战斗/体例说明。"
+}
