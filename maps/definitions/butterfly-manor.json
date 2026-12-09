@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "id": "butterfly-manor",
+  "name": "咩木镇与好图曼古堡（五带图）",
+  "description": "从下往上一共五带：咩木镇（镇外站台、广场、车马行、餐馆、警察局、红房子）；镇北口外是花海，一条没有门的野花带，赶路时穿过；花海贴着古堡的一段被人打理过，叫北花海（花田），再往南没人管的那片叫南花海；古堡南墙内是后花园与马栏；墙内古堡分三层——1F 大厅/后厨/佣人房/正门，2F 画像走廊/客房/管家房间/展览室，3F 子爵卧室/书房/天台。虚线只连步行能直接到的地方。地窖、书房暗门、客房露台的通天路线、管家书桌抽屉都不标点，图上只画到入口所在的地点，须在剧情里查探才会打开。站台下车后沿土路十分钟直接进镇广场，图上不单设小径节点。",
+  "mode": "graph",
+  "worlds": [
+    "butterfly_manor_mengdie"
+  ],
+  "default": true,
+  "background": "butterfly-manor-bg",
+  "nodes": [
+    {
+      "location_ref": "咩木镇外站台",
+      "x": -42.0,
+      "y": 27.0,
+      "icon": "town_hub"
+    },
+    {
+      "location_ref": "警察局",
+      "x": -25.6,
+      "y": 27.0,
+      "icon": "town_police"
+    },
+    {
+      "location_ref": "镇广场",
+      "x": -10.3,
+      "y": 27.0,
+      "icon": "town_square"
+    },
+    {
+      "location_ref": "餐馆",
+      "x": 3.9,
+      "y": 27.0,
+      "icon": "town_restaurant"
+    },
+    {
+      "location_ref": "红房子",
+      "x": 18.1,
+      "y": 27.0,
+      "icon": "deh_house"
+    },
+    {
+      "location_ref": "车马行",
+      "x": 33.4,
+      "y": 27.0,
+      "icon": "town_stable"
+    },
+    {
+      "location_ref": "北花海（花田）",
+      "x": -20.0,
+      "y": 9.0,
+      "icon": "flower_field"
+    },
+    {
+      "location_ref": "后花园",
+      "x": -3.0,
+      "y": 9.0,
+      "icon": "garden"
+    },
+    {
+      "location_ref": "马栏",
+      "x": 16.0,
+      "y": 9.0,
+      "icon": "castle_stable"
+    },
+    {
+      "location_ref": "一楼佣人房",
+      "x": -38.0,
+      "y": -7.0,
+      "icon": "servants_room"
+    },
+    {
+      "location_ref": "一楼后厨",
+      "x": -20.0,
+      "y": -7.0,
+      "icon": "kitchen"
+    },
+    {
+      "location_ref": "一楼大厅",
+      "x": -3.0,
+      "y": -7.0,
+      "icon": "hall"
+    },
+    {
+      "location_ref": "古堡门口",
+      "x": 33.4,
+      "y": -7.0,
+      "icon": "castle_gate"
+    },
+    {
+      "location_ref": "二楼客房",
+      "x": -28.0,
+      "y": -23.0,
+      "icon": "guest_room"
+    },
+    {
+      "location_ref": "二楼画像走廊",
+      "x": -3.0,
+      "y": -23.0,
+      "icon": "portrait_corridor"
+    },
+    {
+      "location_ref": "二楼管家房间",
+      "x": 18.0,
+      "y": -20.0,
+      "icon": "butler_room"
+    },
+    {
+      "location_ref": "二楼展览室",
+      "x": 38.0,
+      "y": -28.0,
+      "icon": "exhibition"
+    },
+    {
+      "location_ref": "三楼天台",
+      "x": -28.0,
+      "y": -38.0,
+      "icon": "rooftop"
+    },
+    {
+      "location_ref": "三楼子爵卧室",
+      "x": -3.0,
+      "y": -38.0,
+      "icon": "bedroom"
+    },
+    {
+      "location_ref": "三楼书房",
+      "x": 24.0,
+      "y": -38.0,
+      "icon": "study"
+    },
+    {
+      "location_ref": "南花海",
+      "x": -30.0,
+      "y": 19.0,
+      "icon": "flower_field"
+    }
+  ],
+  "default_view": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1.0
+  }
+}
