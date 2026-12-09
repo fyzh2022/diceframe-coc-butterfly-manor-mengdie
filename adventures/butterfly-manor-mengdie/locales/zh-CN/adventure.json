@@ -1,0 +1,14 @@
+{
+  "locale_schema_version": 1,
+  "locale": "zh-CN",
+  "target": {
+    "kind": "adventure",
+    "id": "butterfly-manor-mengdie"
+  },
+  "fields": {
+    "tutorial": {
+      "name": "蝶之乡·梦蝶",
+      "summary": "郝曼子爵寄来一张邀请函，请你们去蝶之乡做客（函上写住一周）。八年前起，赴约的客人回来都说他慷慨体面，一个个精神得不像出过远门。"
+    }
+  }
+}
