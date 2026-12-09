@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "adventure_id": "plugin:butterfly-manor-mengdie",
+  "version": "4.0.6",
+  "format": "diceframe:adventure-graph-v2",
+  "world_policy": "portable",
+  "recommended_world_id": "butterfly_manor_mengdie",
+  "required_runtime": {
+    "id": "core:legacy",
+    "minimum_version": 1
+  },
+  "default_locale": "zh-CN",
+  "supported_locales": [
+    "zh-CN"
+  ]
+}

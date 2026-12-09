@@ -1,0 +1,6446 @@
+{
+  "schema_version": 2,
+  "kind": "adventure",
+  "id": "butterfly-manor-mengdie",
+  "format": "diceframe:adventure-graph-v2",
+  "source_ref": "diceframe-original:coc-butterfly-manor-mengdie",
+  "automation_level": "guided",
+  "name": "蝶之乡·梦蝶",
+  "summary": "郝曼子爵寄来一张邀请函，请你们去蝶之乡做客一周。八年前起，赴约的客人回来都说他慷慨体面，一个个精神得不像出过远门。",
+  "estimated_minutes": 360,
+  "player_count": 4,
+  "start_node_ids": [
+    "prologue_platform"
+  ],
+  "chapters": [
+    {
+      "id": "prologue",
+      "name": "序章：站台（08:40 到站）"
+    },
+    {
+      "id": "town",
+      "name": "第一章：咩木镇（上午—13:00 末班车）"
+    },
+    {
+      "id": "day1",
+      "name": "第二章：古堡·第一夜（15:00 到堡、18:30 开席）"
+    },
+    {
+      "id": "day2",
+      "name": "第三章：古堡·第二天（上午—午饭送他出门—傍晚回来）"
+    },
+    {
+      "id": "finale",
+      "name": "第四章：第三天凌晨·浮生梦蝶（零点—天亮）"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "prologue_platform",
+      "type": "scene",
+      "chapter_id": "prologue",
+      "visibility": "public",
+      "name": "站台",
+      "description": "开场只演站台，现在是八点四十。\n\n玩家第一次发言时，先完成邀请函检查。\n\n所有人各过一次「侦查·普通」，在随身行李里找邀请函。成功者立刻找到，能看清封口压痕、火漆缺角、落款日期三处不对；失败者翻找一阵才找到，只看见火漆。检查结果只决定看清多少，不决定有没有——每位玩家都要拿到邀请函，否则主线进不了古堡。\n\n发函在 `---` 后的标签区写：`ITEM:<玩家ID>:邀请函|站台检查所得；在背包中可随时取出查看全文；凭此函在镇东车马行雇车，五点前入堡。`，按队伍逐个写，玩家ID 不是角色名；单人局只写当前角色。拿到后它就在背包里，玩家说「看邀请函」时，按《邀请函》条目全文给出，不缩写，也不改收件人。\n\n玩家还没表示动身前，正文不得出现土路、镇口、广场或雕像，也不得把钟拨到八点五十。\n\n本幕目标（达成即结束）：玩家一说「往镇上走／动身／进镇」——迈下站台、沿土路南行——本幕立即结束。同一回合必须一路写到咩木镇广场（土路十分钟），不得停在镇口，也不得另开一幕「小径」。结束时在 `---` 后补一行：ADVENTURE_COMPLETE:{\"format_version\":1,\"node_id\":\"prologue_platform\",\"reason\":\"玩家已离开站台，沿土路直入咩木镇广场\",\"evidence_rounds\":[1]}（1 换成本回合号）。\n\n场面可写：站台不长，木板扫得干净；没有接站的人，没有马车，也没有铺子、没有吃食；用车得走到镇东车马行，吃饭得进镇到广场东街。站台外草刚过脚踝，镇北的花海上银蝶翻飞。站台只有一盏灯，灯罩里积着半寸死掉的飞蛾。\n\n动身后才写这段路：土路从站台斜插进镇子，十分钟；左边是望不到头的野花海，银蝶贴着花顶翻飞，右边一条水沟、几户人家的篱墙，昨夜雨把路面泡软。路两侧没有铺子、没有吃食，也没有人家开门做买卖；玩家若说「找家铺子吃早饭」「买点东西」，就回答镇上才有，本回合仍把人带到广场，铺子留到下一幕再进，不许在路边凭空开一家店。\n\n镇北口已经看得见：石板路，几处屋檐，广场正中那尊花上停着蝴蝶的雕像，银漆在日头下亮着。再走几步，人就站到广场上——现在是八点五十分，下一幕直接是广场抉择。",
+      "transitions": [
+        {
+          "to": "town_hub"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "heard_admin"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:done_square",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:done_stable",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:done_restaurant",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:done_police",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:done_exhibition",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:done_corridor",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:done_servants",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:done_butler",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:done_third",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2o:done_garden",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2o:done_flower",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "night:done_roof",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:butler_ally",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "town_hub",
+      "type": "decision",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "咩木镇广场",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n本幕是路口上的抉择：玩家说去哪一处，就当已选定那一处，直接用分支原话回述（「去餐馆」「去车马行」「去警察局」「去广场」），由系统登记；玩家没开口之前，不要替玩家挑路线，也不要把两处合成一幕。这里只是镇中心，不直接发车，也不直接出镇——要坐车，先去镇东口的车马行；要走路，先到镇口确认走法。\n\n口语对照：吃饭、早饭、午饭、早点、小食、饭馆→餐馆；车马行、马车、车夫、雇车、上车、发车、去堡→车马行；警局、失踪→警察局；雕像、蝴蝶→广场；步行、穿过花海→镇口确认（不要直接记为广场）。\n\n小镇不大，走得完。四条路都从镇广场岔开：广场西边是警察局，东边一条街是餐馆，镇东口是车马行；广场正中立着那尊银蝶雕像。\n\n镇子北口外就是南花海——从这儿一直铺到古堡脚下的野花带，没有门，也没有路牌，只能穿过去，走三个小时。\n\n你到得早。一点一过，车马行的最后一班马车就走；错过了，就只能从广场北口穿过南花海走过去，脚程三个钟头，什么时候动身，就什么时候到。\n\n当你们选定先去哪一处，这一幕结束。",
+      "transitions": [
+        {
+          "to": "town_square",
+          "choice_id": "visit_square",
+          "choice_label": "去广场看雕像"
+        },
+        {
+          "to": "town_stable",
+          "choice_id": "visit_stable",
+          "choice_label": "去车马行问车"
+        },
+        {
+          "to": "town_restaurant",
+          "choice_id": "visit_restaurant",
+          "choice_label": "去餐馆吃饭"
+        },
+        {
+          "to": "town_police",
+          "choice_id": "visit_police",
+          "choice_label": "去警察局"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:slot",
+            "value": 1
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "night:done_third",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:egg_taken_known",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:egg_refused",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:diary_read",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:guard_lured",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:butler_pass",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "town_square",
+      "type": "scene",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "广场：雕像与银蝶",
+      "description": "本场在场：诺拉（举牌妇人）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n广场中央立着一座雕像：一朵花，花上停着蝴蝶。石身普通，蝶翼那层看着像银漆，摸上去却像贴在上面的薄壳。碑座正面刻着一行字：自由与美景之乡。\n\n花坛边没有人。风从北口的花海方向过来，带着一点甜味；日头落在蝶翼上，那层银亮得不像是十年前的旧物。\n\n广场西边警察局门口，诺拉举着块木牌站了一整个上午，没人过去问。木牌上写着：「寻找米洛，男，走失时八岁。十一年前四月十七日傍晚六点前后，最后在镇北口花田边被人看见。浅褐头发，灰绿眼睛，左耳后一颗小痣，右眉尾一道旧疤；走时穿深蓝短外套、灰羊毛裤，脖子上挂一枚黄铜小哨。若有消息，请交警察局。」木牌边角用麻绳拴着一只旧黄铜小哨，吹口磨得发亮。她不看雕像，也不看花海。\n\n【检定】看雕像与银蝶：侦查·普通。成功——明白蝶翼那层不是漆，似乎闪动了一下。失败——只觉得亮得不像十年旧物，说不出哪里不对。\n\n看够雕像，你们离开广场。广场本身不发车，也不直接把人送上花海：离开广场只会先到镇口；要继续在镇上走，就走第二处/第三处，要离镇就到镇口再决定坐车或步行。\n\n【路线口径】广场不设“直接步行去古堡”出口。只有在镇口/车马行确认点明确说“步行/从北口走”才进步行路线；玩家说“去餐馆/去车马行/去警察局”时，先走下一处，不要记成 walk_from_square。",
+      "transitions": [
+        {
+          "to": "town_s2",
+          "choice_id": "next_town_s2",
+          "choice_label": "继续在镇上看看（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "town_s3",
+          "choice_id": "next_town_s3",
+          "choice_label": "继续在镇上看看（第三处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "to": "town_exit",
+          "choice_id": "leave_square",
+          "choice_label": "离开广场，去镇口，准备离镇"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:done_square",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "town_stable",
+      "type": "scene",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "车马行",
+      "description": "本场在场：托马斯（车夫）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n本幕只演车马行院内：问价、车夫的口径、发车时辰。玩家说「去车马行」只是进入这一幕，不是出发——没有亲口说「上车」「出发」「去古堡」之前，不得写马车出镇、不得写路上的花海、不得写到堡。要坐车，只能从这里上车；镇中心不直接发车。\n\n马厩里停着四人规格的马车，马不算强壮，空气里全是马粪味。车夫说，接子爵的客人当然要用最好的车——毕竟车马行也是子爵的。\n\n可以打听：从八年前起，持邀请函去古堡的访客多得反常，近几年更多；回来的人都说子爵待客周到，没一个说他不好的。\n\n【口径·车夫】只认两件事——车是子爵的，去古堡的活儿一点就收、误了只能走着去；问夫人，只说听说是受了惊吓、落下风寒病死的；再问就一句车马行只管送人，让您进堡问管家，说完转身去套马，不接第二句。他打听出什么，都会转告管家。\n\n发车时间掐得死：一点整，过时不候。持邀请函的不收车钱；没有邀请函的，车钱到堡门口再算。\n\n【检定】向车夫打听夫人：心理学·普通。成功——他答得顺，可一提夫人的病就把话岔到车上、催你定座；你看得出他不是不知道，是不肯多讲。失败——听不出破绽，只当他不爱谈。\n\n当你们问完马车与传闻、并明确选定下一步，这一幕才结束。\n\n【路线口径】问价、问车、打听发车时辰都不等于上车。只有到镇口确认点、玩家亲口说“上车/出发/去古堡”，才会进马车路线；只是问完就走，走中性出口，不要记成 take_carriage_here。",
+      "transitions": [
+        {
+          "to": "town_s2",
+          "choice_id": "next_town_s2",
+          "choice_label": "问完车，继续在镇上看看（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "town_s3",
+          "choice_id": "next_town_s3",
+          "choice_label": "问完车，继续在镇上看看（第三处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "to": "town_transport_confirm",
+          "choice_id": "board_carriage",
+          "choice_label": "我要上车/去古堡（先到镇口确认）"
+        },
+        {
+          "to": "town_transport_confirm",
+          "choice_id": "leave_stable",
+          "choice_label": "问完车价就走，去镇口决定"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:done_stable",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "town_restaurant",
+      "type": "decision",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "餐馆醉汉",
+      "description": "本场在场：迪赫（薇拉的弟弟）、玛尔达（店主）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n餐馆里烟火气很足。靠墙那张桌子坐着迪赫——死去子爵夫人的亲弟弟，满身酒气，面前一只半空的酒杯。店主玛尔达是个圆脸妇人，围裙洗得发白；她给迪赫留了靠墙的位子，隔一会儿添一壶热水。邻桌的人见怪不怪，没人跟他搭话。\n\n坐在邻桌也听得见：姐姐、该死的郝曼、怎么可能病死。翻来覆去就这几个词，说不成句。他的手伸进怀里，摸到吊坠，又攥住不放。\n\n【检定】听迪赫嘟囔：聆听·普通。成功——听清他念的是姐姐的名字「薇拉」，还有一句「说好了回来的」；失败——只听见酒话。\n\n玩家点菜吃饭、上前搭话、只坐着听，或起身离开，都算本幕结束。\n\n【口径·搭话】坐到迪赫身边、主动搭话、递东西、替他还钱、问他姐姐 → 一律 stop_deh（deh_confront），不是 just_listen。\n只有明确说“不打扰他/我坐邻桌听/我只吃饭” → 才是 just_listen（deh_eavesdrop）。\n\n【路线口径】点菜吃饭、听店里动静、观察迪赫，但不主动搭话 → just_eat（饭后离店），不要自动落到 deh_confront。只有明确说“上前搭话/坐到迪赫身边/递东西/替他还钱/问他姐姐” → stop_deh；只有明确说“不打扰他/我坐邻桌听/只吃饭” → just_listen。",
+      "transitions": [
+        {
+          "to": "town_restaurant_after",
+          "choice_id": "just_eat",
+          "choice_label": "点菜吃饭，吃完起身（不搭话）"
+        },
+        {
+          "to": "deh_confront",
+          "choice_id": "stop_deh",
+          "choice_label": "上前搭话"
+        },
+        {
+          "to": "deh_eavesdrop",
+          "choice_id": "just_listen",
+          "choice_label": "只坐邻桌听，不搭话"
+        },
+        {
+          "to": "town_s2",
+          "choice_id": "leave_to_s2",
+          "choice_label": "离开去第二处",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "town_s3",
+          "choice_id": "leave_to_s3",
+          "choice_label": "离开去第三处",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "to": "town_exit",
+          "choice_id": "leave_to_exit",
+          "choice_label": "准备离镇",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "met_deh"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:done_restaurant",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "deh_confront",
+      "type": "decision",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "醉汉迪赫",
+      "description": "本场在场：迪赫（薇拉的弟弟）、玛尔达（店主）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n迪赫从靠墙的桌边抬起头，眼睛半天才对上焦。手边一只半空的酒杯，杯沿上留着指印。\n\n【口径·迪赫】先问来人是从哪儿来的，说他很久没见过生人。一提子爵就清醒一瞬，只反复讲三件事：镇上人还当他是个好人；姐姐回家时身体好好的，跟他分开没几天就突然病死了；姐姐死后，我娘想去见她最后一面，被他们挡在门外；回来就垮了，郁郁而终。别的一概不说，也说不清——他没收到过姐姐的信，不知道宅子里点过什么香，也不知道城堡里发生过什么。\n\n他会忽然报出姐姐的名字：薇拉，并说这名字在镇上没人肯提了。这句他说得比别的话都清楚。\n\n他的手伸进怀里，摸出一样东西，又攥住不放。\n\n【检定】判断他那一瞬的清醒：心理学·困难。成功——他提到姐姐时眼神是真的回来了，别的话仍是醉话；失败——分不清哪句真哪句是酒。\n\n当这场交谈结束、你们离开餐馆，这一幕结束。",
+      "transitions": [
+        {
+          "to": "deh_locket",
+          "choice_id": "tell_truth",
+          "choice_label": "摊牌答应查"
+        },
+        {
+          "to": "deh_stolen",
+          "choice_id": "pick_pocket",
+          "choice_label": "趁醉下手"
+        },
+        {
+          "to": "deh_fight",
+          "choice_id": "pick_fight",
+          "choice_label": "直接动手"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "met_deh"
+        }
+      ]
+    },
+    {
+      "id": "deh_stolen",
+      "type": "scene",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "拿走的东西",
+      "description": "本场在场：迪赫（薇拉的弟弟）、玛尔达（店主）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n吊坠比看上去沉。铁壳的边缘磨得发亮，照片上母亲和姐姐的脸被指腹蹭得有点糊。\n\n迪赫还在嘟囔，头一点一点地往下沉。你退开两步，他没有抬头。\n\n当你把吊坠收好、退回街上，这一幕结束。",
+      "transitions": [
+        {
+          "to": "town_s2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_town_s2",
+          "choice_label": "继续在镇上看看（第二处）"
+        },
+        {
+          "to": "town_s3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_town_s3",
+          "choice_label": "继续在镇上看看（第三处）"
+        },
+        {
+          "to": "town_exit",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "next_town_exit",
+          "choice_label": "准备离镇（先去车马行或广场北口）"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "met_deh"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:deh_hostile",
+            "value": true
+          }
+        },
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "got_locket"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:has_locket",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "deh_fight",
+      "type": "scene",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "餐馆门口的一架",
+      "description": "本场在场：迪赫（薇拉的弟弟）、玛尔达（店主）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n醉汉的手比看上去快。他抓着你的领子撞过来，两人一起摔在桌沿上，碗碟碎裂的声音把整个餐馆的目光都引了过来。\n\n等你被分开，他仰面躺在桌脚边喘气，怀里的吊坠滑了出来，落在你中间的地板上。他伸手去够，够不到，眼睛红了。你弯腰把它捡起来，收进怀里。\n\n餐馆里站着几个看热闹的人，没人说话。这一天里你在咩木镇再跟人打交道，话都不好开口。\n\n当餐馆重新安静下来、你们离开，这一幕结束。",
+      "transitions": [
+        {
+          "to": "town_s2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_town_s2",
+          "choice_label": "继续在镇上看看（第二处）"
+        },
+        {
+          "to": "town_s3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_town_s3",
+          "choice_label": "继续在镇上看看（第三处）"
+        },
+        {
+          "to": "town_exit",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "next_town_exit",
+          "choice_label": "准备离镇（先去车马行或广场北口）"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "met_deh"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:deh_hostile",
+            "value": true
+          }
+        },
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "got_locket"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:has_locket",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "deh_locket",
+      "type": "scene",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "铁质全家福",
+      "description": "本场在场：迪赫（薇拉的弟弟）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n那是一枚普通的铁质吊坠，一侧嵌着一张黑白照片：一个母亲、一个年轻姑娘、一个很小的男孩。最小的那个是迪赫，姑娘是他姐姐。\n\n【口径·迪赫】只说这是他们一家的全家福、他只剩这个了；然后把它按进你手里，手指冰得像铁，说就算为了他姐姐在天上能看见，让你带着它、帮他查那个人。说完低下头，像是为这份请求感到羞耻。\n\n当迪赫把吊坠交到你手里，这一幕结束。",
+      "transitions": [
+        {
+          "to": "deh_house"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "got_locket"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:has_locket",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "deh_house",
+      "type": "scene",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "广场旁的红房子",
+      "description": "本场在场：迪赫（薇拉的弟弟）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n红房子在广场边上，门没有锁。屋里堆着空酒瓶与没洗的碗，壁炉上摆着两枚旧相框，一枚空的。空的那枚原本嵌着他姐姐的相片，被他砸了。\n\n里屋传来动静。迪赫从床上坐起来，看见门口的人，先是惊了一下，辨认了几秒，才慢慢松开肩膀，问你到底怎么找到这儿来的。\n\n他没有问吊坠。他只是把被子往上拉了拉，让你随便坐，别站着。\n\n【口径·迪赫】问起姐姐怎么死的，翻来覆去只有那几句：身体好好的、突然就病了、葬礼不像样。别的他摇头，手一直按在胸口，那里已经空了。\n\n当这场谈话结束、你们离开红房子，这一幕结束。",
+      "transitions": [
+        {
+          "to": "town_s2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_town_s2",
+          "choice_label": "继续在镇上看看（第二处）"
+        },
+        {
+          "to": "town_s3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_town_s3",
+          "choice_label": "继续在镇上看看（第三处）"
+        },
+        {
+          "to": "town_exit",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "next_town_exit",
+          "choice_label": "准备离镇（先去车马行或广场北口）"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "met_deh"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "town_police",
+      "type": "scene",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "警察局",
+      "description": "本场在场：诺拉（举牌妇人）、贝克（警官）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n警察局用了温暖柔和的颜色，不像官府，更像社区的一部分。门口一位妇人举着牌子，找她失踪的儿子。牌子上写着：「寻找米洛，男，走失时八岁。十一年前四月十七日傍晚六点前后，最后在镇北口花田边被人看见。浅褐头发，灰绿眼睛，左耳后一颗小痣，右眉尾一道旧疤；走时穿深蓝短外套、灰羊毛裤，脖子上挂一枚黄铜小哨。若有消息，请交警察局。」木牌边角拴着一只旧黄铜小哨，吹口磨得发亮。\n\n问她，她说已经找了十一年。再问，才知道十二到十年前，这镇上失踪的人不止一个，家属还在等。\n\n【口径·举牌妇人】只讲自己的儿子米洛、只讲找了几年；说后来忽然就不丢了，说那年镇上请人做过一场弥撒、大伙儿都说是那个缘故；说到米洛没回来就停住，不再答别的，也不问你是谁。有人问孩子长什么样，她就按牌子上的话重复一遍。\n\n这个镇上没有教堂，也没有常驻的神父；那场弥撒是十年里唯一的一次。警官只知道案子早结了、查过没线索，说不出失踪者最后出现在哪里——档案里没有目击记录。\n\n【口径·警官】只说案子结了、子爵家的事是正常死亡，不辩论弥撒，也不当着人翻旧档。\n\n【检定】查档案：侦查·困难——隔着半开的门看见里屋靠墙一排档案柜，柜子按年份分排，柜脊上贴着年份签，十二年前到十年前那两年的卷宗明显比前后都厚一倍。说服·困难——警官松口，带你进里屋亲手翻：那两年厚出来的部分是失踪报案登记与结案回执，一份不少，可没有一份写到目击者，也没有一份写着失踪的人最后出现在哪儿；往前的年份，同类卷宗只剩薄薄一两张。翻的时候他站在门口不说话，看完就催你出来。\n\n当你们问完想知道的、准备去下一处，这一幕结束。",
+      "transitions": [
+        {
+          "to": "town_s2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_town_s2",
+          "choice_label": "继续在镇上看看（第二处）"
+        },
+        {
+          "to": "town_s3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_town_s3",
+          "choice_label": "继续在镇上看看（第三处）"
+        },
+        {
+          "to": "town_exit",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "next_town_exit",
+          "choice_label": "准备离镇（先去车马行或广场北口）"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:done_police",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "carriage_ride",
+      "type": "scene",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "去古堡的路上",
+      "description": "本场在场：托马斯（车夫）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n本幕目标（达成即结束）：只在玩家已经亲口上车、马车出镇之后才进入；一幕只演路上——花海、蝶群、车夫沉默，一点发车、三点到南门桥头即结束，不写进堡、不写见管家。达成时在 `---` 后补一行：ADVENTURE_COMPLETE:{\"format_version\":1,\"node_id\":\"carriage_ride\",\"reason\":\"马车停在古堡南门桥头\",\"evidence_rounds\":[1]}（1 换成本回合号）。\n\n马车出了镇子，路面变成压实的土道。下午的日头偏西，光斜斜地压在花海上，整片野花亮得发白，蝴蝶在光里翻飞；越靠近城堡，靠墙那一段被人打理过的花田就越清楚。\n\n越靠近城堡的方向，蝶群越密。偶尔有一只停在车辕上，翅膀翻过来——是银色的，不是白。\n\n车夫一路不再说话。\n\n钟敲三点，马车停在古堡南门前的石桥头。\n\n当马车停在古堡南门桥头，这一幕结束。",
+      "transitions": [
+        {
+          "to": "castle_gate"
+        }
+      ]
+    },
+    {
+      "id": "walk_to_castle",
+      "type": "scene",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "南花海",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你从广场北口动身；什么时候走，脚程都是三个钟头。\n\n出了镇北口，过了水沟就是齐腰的花——这片从镇子一直铺到古堡脚下、还没人打理的花带，镇上人叫南花海。风一过，整片花海像被人从下面推了一下，蝶群腾起来又落下。\n\n走到一半，有人的袖口上停了一只——翅膀是银的，不是反光，是本身就是银的。\n\n三个小时后，城堡的塔尖顶在眼前，天色比出发时沉了一层；靠墙那一段被人打理过的，才是北花海的花田。你顺着墙根绕到南边，正门在门廊深处。\n\n当你们走到古堡门前，这一幕结束。",
+      "transitions": [
+        {
+          "to": "castle_gate_late"
+        }
+      ]
+    },
+    {
+      "id": "castle_gate",
+      "type": "scene",
+      "chapter_id": "day1",
+      "visibility": "public",
+      "name": "古堡门口",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n城堡像一块沉下去的石头：圆塔、狭窗、半圆拱门、低矮的圆顶、层层挑出的门框。天还亮着，日头还高，只是门廊里进深极深，光进不去。\n\n一位打扮得过分严整的管家打开门，先问是不是收到邀请的客人，随即侧身让路；目光在你身上停了一瞬，像在核对清单。门里就是大厅。离六点半开席还有时间，够你在宅子里走一处。\n\n【口径·管家】只报位置、只说用途：一楼大厅、后厨、佣人房；二楼客房、画像走廊、管家房间和展览室；三楼是子爵私人区域，楼梯口昼夜有人。不问不答，不解释为什么，说完就退到门边。\n\n当管家验过名册、侧身让路，这一幕结束。",
+      "transitions": [
+        {
+          "to": "castle_hub_day1"
+        }
+      ]
+    },
+    {
+      "id": "castle_hub_day1",
+      "type": "decision",
+      "chapter_id": "day1",
+      "visibility": "public",
+      "name": "第一天古堡",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n离六点半开席——也就是晚饭——还有一段时间。管家说，今晚只够再看一处：一楼大厅，或者二楼客房、画像走廊；看完就开席。\n\n展览室、佣人房、管家房、露台和三楼，明天白天再看——那时候家里人会少些，方便客人走动。\n\n通往三楼的楼梯口站着一个壮汉，双臂抱在胸前，一动不动——双胞胎里的一个，白天黑夜轮着守。他冲你点了点头，没有让开的意思。\n\n当你们选定今晚先去哪里，这一幕结束。\n\n【路由节点】本节点只做分流，不演目的地内部。\n玩家一说“去大厅／去客房／去画像走廊／入席晚饭”，本节点立即结束，下一回合必须已经处于目标节点；不得在本节点内展开该地点的 NPC 对话、检定、拾取、战斗或晚宴。\n玩家若说展览室／佣人房／管家房／露台／三楼，只回答“明天白天再看”，留在本节点；第一天不得转场到这些第二天地点。",
+      "transitions": [
+        {
+          "to": "hall_day1",
+          "choice_id": "stay_in_hall",
+          "choice_label": "留厅观察"
+        },
+        {
+          "to": "guest_room",
+          "choice_id": "go_guest_room",
+          "choice_label": "上二楼客房"
+        },
+        {
+          "to": "portrait_corridor",
+          "choice_id": "walk_corridor",
+          "choice_label": "去画像走廊"
+        },
+        {
+          "to": "dinner",
+          "choice_id": "wait_for_dinner",
+          "choice_label": "厅里等晚饭"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "hall_day1",
+      "type": "scene",
+      "chapter_id": "day1",
+      "visibility": "public",
+      "name": "大厅：待客",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n大厅不是金银堆砌，却能让人一眼看出主人在别处花过钱：家具的纹理、织物的垂感、一米之外才闻得到的香料。\n\n空气里有一种过于奢华的甜香，甜得发闷，闻久了太阳穴会跳。那甜味不是单纯的熏香，闻着让人想多待一会儿，脚会自己往长桌那边挪。\n\n【检定】意志·普通：成功——你压住那股想多留一会儿的冲动，能清楚判断这香不对；失败——你觉得这味道让人放松，想再站一会儿，直到有人出声才回神。\n\n【检定】博物学·普通（没有这一行用智力·普通）：成功——你想起中世纪贵族常用没药、乳香、麝香一类香料熏屋，有些配方会让人上瘾；这味道不像普通熏香。失败——你只认得出是香料，辨不出配方。\n\n【检定】神秘学·普通：成功——你看见香气里有极细的银白丝线一样的东西，像活物的呼吸；吸进去后胸口发热，精神反而更足。失败——你只确定这不是普通香料，说不出所以然。\n\n【检定】神秘学·极难：成功——你看出这香在借人的生气：短时间让人精神、伤口发暖，像补了一口气；同一股香吸久了，会反过来把人的生命力慢慢抽走。用一次是提神，用久了是亏空。失败——你只看出它有生命力，分不清是补还是耗。\n\n长桌摆得下二十四席，今晚只放了五副餐具——四位客人，加上主位。\n\n当你们看完大厅、准备去晚宴，这一幕结束。",
+      "transitions": [
+        {
+          "to": "dinner",
+          "choice_id": "go_dinner",
+          "choice_label": "去晚宴"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "guest_room",
+      "type": "scene",
+      "chapter_id": "day1",
+      "visibility": "public",
+      "name": "二楼客房",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n客房在画像走廊西端。房间宽敞，石材墙面，暖色调，铁艺大门上有繁复的雕纹。洗漱用品备好，露台只有一道铁艺围栏，没有封起来。\n\n房间角落里插着一支香，早就在烧，谁也没见仆人进来添过；烧得很慢，凑近才有一点甜味，淡而不腻。和楼下大厅是同一股甜香，只是这里淡得多；闻着不闷，反而让人精神，像刚睡醒时吸进一口凉空气。\n\n洗漱台上摆着四套用具：三套是新的，一套用过，杯底还留着一圈水痕。\n\n当你们放下行李、准备去晚宴，这一幕结束。",
+      "transitions": [
+        {
+          "to": "dinner"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day1:saw_terrace",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "terrace",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "客房露台",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n客房的门没有锁。露台只有一道铁艺围栏，没有封起来，往外一步就是墙。\n\n靠墙有一根排水管，铜的，接头处看起来滑溜溜的，像常年沾着一层水膜。往上两丈多，就是三楼天台的外沿。\n\n风从下面上来，带着花田的甜味。\n\n【检定】爬那根排水管：敏捷·困难，只要一次成功。成功——手上沾着铜绿，人已经贴在天台外沿；失败——滑下两尺，衣服撕开，膝盖磕在铁艺围栏上，声响足够让楼里有人开窗看一眼。\n\n【夜间路线】入夜后从露台爬上去，先做敏捷·困难（一次成功）；贴到三楼窗台外沿后，再做潜行·普通：成功——屋里的人没醒，你能看见子爵侧身睡在床上；失败——窗内有动静，子爵醒来，最多让你在窗台边站一瞬，随后把你赶下露台，今夜不能再从这条路上去。\n\n当你们攀上管子爬上外沿、或者退回屋里，又或者赶在午饭前下楼，这一幕结束。",
+      "transitions": [
+        {
+          "to": "rooftop_day",
+          "choice_id": "climb_up",
+          "choice_label": "爬排水管",
+          "conditions": [
+            {
+              "key": "day2:roof_once",
+              "value": false,
+              "type": "world.fact_equals"
+            }
+          ]
+        },
+        {
+          "to": "day2_indoor2",
+          "choice_id": "back_inside",
+          "choice_label": "退回走廊",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "choice_id": "go_lunch",
+          "choice_label": "下楼午饭",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:done_terrace",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "terrace_night",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "客房露台·夜",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n夜里，客房的露台比白天更暗。铁艺围栏外就是墙，墙根那根铜排水管在月光下发亮，接头处滑得像抹了一层油。\n\n【检定】夜里爬排水管：敏捷·困难，只要一次成功。成功——你贴到三楼窗台外沿；失败——滑下两尺，衣服撕开，膝盖磕在铁艺围栏上，声响会让楼里有人开窗。\n\n贴到窗台后，还要潜行·普通：成功——屋里的人没醒，你能看见子爵侧身睡在床上，床头柜上摆着香料工具、散落的香料素材和一只留着干血的空杯；失败——子爵醒来，走到窗边，只说一句“下去”，你被赶回露台。今夜不能再从这条路上去。\n\n当你们爬上窗台、或者被赶回露台，这一幕结束。",
+      "transitions": [
+        {
+          "to": "bedroom",
+          "choice_id": "enter_bedroom_night",
+          "choice_label": "翻进卧室",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_2",
+          "choice_id": "caught_slot1",
+          "choice_label": "被发现（剩两件）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_3",
+          "choice_id": "caught_slot2",
+          "choice_label": "被发现（剩一件）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ]
+        },
+        {
+          "to": "midnight",
+          "choice_id": "caught_slot3",
+          "choice_label": "被发现（近零点）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 3
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_2",
+          "choice_id": "back_down_slot1",
+          "choice_label": "滑回（剩两件）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_3",
+          "choice_id": "back_down_slot2",
+          "choice_label": "滑回（剩一件）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ]
+        },
+        {
+          "to": "midnight",
+          "choice_id": "back_down_slot3",
+          "choice_label": "滑回（近零点）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 3
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "night:done_terrace",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "rooftop_day",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "白天屋顶",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n天台上风很大，能看见整个好图曼：花田、马栏、镇子。花田那边的蝶在低处翻，像一层浮着的银色碎光。\n\n落地窗就在你身后，玻璃上映着屋里那盏一直点着的灯。这扇窗直接通子爵的卧室，进出都不必经过走廊。\n\n楼下有人在说话，听不清。日头把窗影压得很短。\n\n当你们看够天台、从窗里回到卧室，或者翻出栏杆，这一幕结束。",
+      "transitions": [
+        {
+          "to": "bedroom_day",
+          "choice_id": "enter_bedroom",
+          "choice_label": "进卧室"
+        },
+        {
+          "to": "terrace",
+          "choice_id": "climb_back",
+          "choice_label": "爬回露台"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:roof_once",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "bedroom_day",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "子爵卧室",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n房间很大，落地窗，天花板高挑。床铺叠得整整齐齐，被子角压得很平。\n\n床头柜上摆着香料的制作工具，旁边散着没收拾的香料素材；还有一只空杯，杯底留着一圈明显干掉的暗红血迹。\n\n衣柜半开着，里面挂着一排衣服：婴儿的、少年的、中年的、老年的，全都被穿过，全是旧物。\n\n抽屉里是几本日记，写得很碎，翻得到一页，字迹抖着，反复写自己又年轻了、又老了、这一次还能撑多久。  当你们翻完这间屋子、决定去书房或退回天台，这一幕结束。",
+      "transitions": [
+        {
+          "to": "study",
+          "choice_id": "to_study",
+          "choice_label": "去书房"
+        },
+        {
+          "to": "rooftop_day",
+          "choice_id": "back_roof",
+          "choice_label": "回天台",
+          "conditions": [
+            {
+              "key": "day2:roof_once",
+              "value": false,
+              "type": "world.fact_equals"
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": []
+    },
+    {
+      "id": "portrait_corridor",
+      "type": "scene",
+      "chapter_id": "day1",
+      "visibility": "public",
+      "name": "画像走廊",
+      "description": "本场在场：白天汉斯、夜里库尔特（按当前时段只让一人出场）。其余是无名路人。本场只允许当班的那一个 speaker；“当班保镖/保镖”不是新 NPC。\n\n走廊两侧挂满历代家主的肖像。烛光斜照，画中人的脸一张接一张地转过来。\n\n西端是客房，东段是管家房间，尽头右手是展览室。\n\n两面墙一共挂了十一幅，尺寸一样，画框一样；从西往东按年代排，画框右下角钉着铜牌，写着名字与年份。\n\n前八幅是郝曼一世到八世：一个早夭的少年、一个蓄须的中年人、一个佝偻的老人，脸随年纪变，眉眼像是一个家族该有的相像。\n\n最后三幅并排：第九幅铜牌写「郝曼九世，三十年前」，第十幅写「郝曼十世，二十年前」，第十一幅写「郝曼十一世，十年前」。三幅画里的人都在四十岁上下，衣服、发型不同，脸却像同一张脸，连右眉尾那道浅疤和左耳后的小痣都在同一个位置。铜牌上的名字和年份却各差十年。\n\n尽头往上三楼的路口，站着当班保镖。\n\n【检定】看最后三幅：侦查·困难。成功——你确定这三幅不是三个家主：画的是同一个人，也就是现在的郝曼子爵，三十年前、二十年前、十年前各画了一次；前面的八幅才是历代家主。失败——你只觉得最后三幅太像，像到不像三代人；可铜牌上名字、年份都不同，你说不清该怎么解释。\n\n走廊里没有大厅那种甜香，只有一股很淡的清新气味，像洗过的亚麻。\n\n【检定】闻走廊的香：神秘学·困难。成功——你闻出这清新气味里有一丝和客房甜香相同的底子；两种香不是两套东西，闻过客房那支再到这里，胸口会先松一下，随后又有一点发紧。失败——你只觉得两处味道不一样。\n\n当你们看完肖像、准备去晚宴，这一幕结束。",
+      "transitions": [
+        {
+          "to": "dinner"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day1:missing_portrait",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dinner",
+      "type": "decision",
+      "chapter_id": "day1",
+      "visibility": "public",
+      "name": "晚宴",
+      "description": "本场在场：郝曼子爵（家族名郝曼，身份子爵）、奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n子爵下楼了。他看上去四十上下，衣着体面，气色好得不像这个年纪，笑起来眼角却没有纹。\n\n菜很好。管家给每人斟上一杯淡茶，汤色浅，杯壁很干净。\n\n【口径·子爵】待客的话说得极周到：把接了邀请函进门的都称朋友，只说路上辛苦、先吃。除此不谈自己、不谈宅子，问什么就笑着挡回一层。\n\n一共七道菜。从上菜到撤盘，他面前那碗汤一口没动。\n\n【检定】看这顿晚饭：侦查·普通。成功——七道菜，他面前那碗汤从上来就没动过；失败——只觉菜好。看他的脸：心理学·困难，成功——笑得很得体，但眼角没有跟着动。\n\n当晚宴结束、你们上楼休息，这一幕结束。\n\n【完成口径】晚宴结束、回房、休息、上楼、晚安 → quiet_dinner（night1）；只有玩家在本回合明确说“试探子爵/问邀请/问子爵/问夫人的事” → probe_viscount（viscount_probe）。两者都不明确 → 默认 quiet_dinner，不得自动走 probe。",
+      "transitions": [
+        {
+          "to": "night1",
+          "choice_id": "quiet_dinner",
+          "choice_label": "安静吃完，回房休息"
+        },
+        {
+          "to": "viscount_probe",
+          "choice_id": "probe_viscount",
+          "choice_label": "试探子爵"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "viscount_probe",
+      "type": "scene",
+      "chapter_id": "day1",
+      "visibility": "public",
+      "name": "皮笑肉不笑",
+      "description": "本场在场：郝曼子爵（家族名郝曼，身份子爵）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n你把话递过去。子爵听完，笑容没有变，眼睛却凉了下去。\n\n【口径·子爵】被问请客的缘由，先把话抬高一层：这么大的宅子只他一个人看未免可惜，让更多人来各看各的，顺手交个朋友。随后又把话压下来：背地里议论一位子爵，从前是要吃亏的，如今虽不至于，也谈不上体面。两句都笑着说，不解释，也不问你到底知道多少。\n\n【检定】把话递过去：话术·普通；玩家若把话包装成「只是关心子爵的近况」，带奖励骰。成功——他先把话抬高一层再压回来，等于承认有人在背后议论；失败——他一句话挡回，改口谈体面，并记住是你问的。\n\n当子爵把话挡回来、晚宴继续，这一幕结束。\n\n【完成口径】若玩家已经离开晚宴、回房、天亮，或继续第二天的行动，本幕按已结束处理，转 night1；不要因为 active 节点还是本节点，就把白天的行动继续演成“试探子爵”。",
+      "transitions": [
+        {
+          "to": "night1"
+        }
+      ]
+    },
+    {
+      "id": "night1",
+      "type": "scene",
+      "chapter_id": "day1",
+      "visibility": "public",
+      "name": "第一夜",
+      "description": "本场在场：库尔特；其余是无名路人。\n\n晚饭后上楼休息。走廊尽头通往三楼的口子上，那个壮汉还在。\n\n窗外极暗，城堡外没有任何灯火。花田那边偶尔有一点银光掠过，像是有东西在低处飞。\n\n屋里那支香烧到了底，灰是白的，一点烟都没有。\n\n你睡得很好——好得有点过分。\n\n夜里没有人来敲门送消息。走廊里只有值守的保镖。\n\n这一夜已经过去；再躺回去，也不会有新的事。\n\n当第一夜过去、天光亮起，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_wake"
+        }
+      ]
+    },
+    {
+      "id": "day2_wake",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "第二天，早上六点",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n身上还留着一点暖意，像刚做完一场很长的好梦。手指按在腕上，脉跳得比平时有力。\n\n楼下已经有人在扫地。女仆说早餐八点开始。\n\n早上只有佣人在打扫、摆餐具；他们说不清从前的事。\n\n当你们下楼开始第二日，这一幕结束。",
+      "transitions": [
+        {
+          "to": "hub_indoor_day2"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "phase:act",
+            "value": "day"
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:half",
+            "value": "am"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hub_indoor_day2",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "第二天楼内",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n天亮了，宅子里的人各忙各的。管家说客人可以自由活动：一楼的大厅、佣人房；二楼的客房（带露台）、画像走廊、管家房间、展览室。\n\n往三楼的楼梯口还是那个位置，还是那个姿势——换了一个人，脸一样。他没有说不许上去，只说上去得有人带。\n\n钟敲过八下。午饭十二点半，在那之前来得及看两处。\n\n走廊尽头的窗开着，风里有花田的味道，比昨天甜一点。窗台上落着两只蝶，翅膀合着，一动不动。\n\n当你们选定楼内先去哪里，这一幕结束。",
+      "transitions": [
+        {
+          "to": "exhibition",
+          "choice_id": "visit_exhibition",
+          "choice_label": "去展览室"
+        },
+        {
+          "to": "portrait_corridor_2",
+          "choice_id": "visit_corridor_again",
+          "choice_label": "再去画像走廊"
+        },
+        {
+          "to": "terrace",
+          "choice_id": "visit_terrace",
+          "choice_label": "去露台透气"
+        },
+        {
+          "to": "servants_room",
+          "choice_id": "visit_servants",
+          "choice_label": "去佣人房"
+        },
+        {
+          "to": "butler_room",
+          "choice_id": "visit_butler_room",
+          "choice_label": "翻管家书桌"
+        },
+        {
+          "to": "day_third_floor_blocked",
+          "choice_id": "try_third_day",
+          "choice_label": "试上三楼"
+        },
+        {
+          "to": "lunch_departure",
+          "choice_id": "go_outside",
+          "choice_label": "去饭厅"
+        },
+        {
+          "to": "escape_plan",
+          "choice_id": "leave_before_end",
+          "choice_label": "说现在想走",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:slot",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "exhibition",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "展览室",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n展览室在画像走廊尽头右手。藏品五花八门：矿石与动植物标本、古代文物、艺术品、稀有书籍、科学仪器，还有几件说不出用途的异域物件。\n\n门口那个壮汉眼睛通红——他在楼梯口守了一夜，刚换下来。他还是笑着，只说可以进去看、别碰、碰坏了他们担不起，说完就靠回墙边，不再接话。\n\n柜里的标本从二十年前排到十年前，最后几格是银色的——年份都在这十年里，之后就没有新的了。\n\n柜子一共四排，编号从一到三十七；最后一排空着一半。\n\n【检定】看柜里的标本：侦查·普通。成功——标本一直排到十年前，银色的只在最后几格、都在这十年里，之后一格也没有新的。\n\n另：判断那层银是什么，博物学·普通（角色卡没有「博物学」这一行时，用智力·普通）。成功——不是漆，也不是金属箔，更像一层从壳里长出来的东西，和蝴蝶翅膀上的银同源；你觉得自己对博物学的认识又扎实了一层。角色卡有「博物学」这一行的，引擎会在这次成功结算时自动记一个待结算的成长标记（pending），本局结束时统一结算；没有这一行的人不记。失败——只能确定不是漆，说不上是什么。\n\n当你们看完展品、准备离开，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_day2_indoor2",
+          "choice_label": "继续查看楼内（第二处）"
+        },
+        {
+          "to": "lunch_departure",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_hub_outdoor_day2",
+          "choice_label": "去饭厅（午饭）"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:exhibition_seen",
+            "value": true
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:done_exhibition",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "portrait_corridor_2",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "画像走廊（第二次）",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n白天再看这些画，反而更清楚：画里的人一代一代换衣服、换发型，脸几乎没有换过。\n\n两面墙还是十一幅，尺寸、画框都一样；从西往东按年代排。\n\n前八幅是郝曼一世到八世，脸上还有年纪带来的变化。\n\n最后三幅并排：第九幅「郝曼九世，三十年前」，第十幅「郝曼十世，二十年前」，第十一幅「郝曼十一世，十年前」。三幅都是四十岁上下，眉眼、右眉尾的浅疤、左耳后的小痣都在同一位置。铜牌上的名字和年份不同，画却像同一个人。\n\n【检定】再看最后三幅：侦查·普通（第一次已成功的人不必再掷）。成功——你确认最后三幅画的是同一个人的三个时期，也就是现在的郝曼子爵；前面的八幅才是历代家主。失败——你只觉得最后三幅太像，仍说不清原因。\n\n走廊尽头的地毯上有一道很浅的磨痕，通向三楼。\n\n走廊里没有大厅那种甜香，只有一股很淡的清新气味，像洗过的亚麻。\n\n当你们看完画像、准备离开，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_day2_indoor2",
+          "choice_label": "继续查看楼内（第二处）"
+        },
+        {
+          "to": "lunch_departure",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_hub_outdoor_day2",
+          "choice_label": "去饭厅（午饭）"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:done_corridor",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "servants_room",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "佣人房",
+      "description": "本场在场：格蕾塔（老女仆）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n狭小的房间，陈设陈旧。大部分仆人都在外面忙，只有一个年老的女仆卧在床上，脸色发灰。\n\n她见有人进来，慌忙撑起身，说自己病了、别靠太近、风寒会过人。\n\n【口径·老女仆】翻来覆去只有一件事：夫人和子爵大吵一架，第二天去花园散心，就再没回来。再问别的，她摇头，说自己在楼上做事，院子里的地方她不常去。\n\n她咳了两声，又低声补一句：晚宴上那股甜香不是厨房做的，那样的东西都在楼上他自己屋里收着。说完就闭了嘴，像后悔说多了。\n\n【检定】看这老女仆的病：医学·普通。成功——不是风寒，人像被抽干，眼窝陷得比病该有的深；失败——只当她病重。听她那句「楼上收着东西」：心理学·普通，成功——说的时候她在抖，说完就后悔。\n\n当你们与老女仆说完话、准备离开，这一幕结束。",
+      "transitions": [
+        {
+          "to": "old_maid_talk",
+          "choice_id": "talk_old_maid",
+          "choice_label": "找老女仆"
+        },
+        {
+          "to": "out_servants",
+          "choice_id": "leave_her",
+          "choice_label": "退出去"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:done_servants",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "old_maid_talk",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "老女仆",
+      "description": "本场在场：格蕾塔（老女仆）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n她起初只说些客套话：子爵在领地巡视时遇见夫人，当时夫人在采野菜，子爵一眼就看上了。\n\n【口径·老女仆】肯讲的部分只到这儿：后来相处久了，也许是她心善打动了老爷，两人很快成了婚；婚后很好，夫人穷苦人家出身，待下人也亲，很快怀了孩子。讲到名字才低声说是薇拉，说下人都只叫夫人、名字是有的。\n\n她停住，很久才继续：大家都说夫人是病死的，可那天晚上夫人和老爷大吵了一架，第二天去花园散心，就再没回来。说完重新低下头，不再接话。\n\n【检定】要她说出名字：话术·普通；玩家先夸夫人待下人好、她肯接话，带奖励骰。成功——她低声说出薇拉，并说镇上没人再提；失败——她缩回被子，只剩客套话，这一轮不再开口。\n\n当老女仆重新低下头、不再接话，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_day2_indoor2",
+          "choice_label": "继续查看楼内（第二处）"
+        },
+        {
+          "to": "lunch_departure",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_hub_outdoor_day2",
+          "choice_label": "去饭厅（午饭）"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:done_servants",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "butler_room",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "管家房",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n画像走廊东段这扇门没有上锁。推开后，屋里整洁得近乎刻板：桌上摞着账单，笔按同一角度摆着。\n\n书桌的抽屉锁着，锁孔周围有细小的划痕；可以撬锁，也可以直接强行撬开。抽屉里锁着他的日记本。\n\n【检定】打开抽屉：撬锁用锁匠·普通；强行撬开用力量·普通。失败——锁没开，木屑崩了一地，声响惊动走廊（接 out_butler）。\n\n当你们打开抽屉、翻完书桌，准备离开，这一幕结束。",
+      "transitions": [
+        {
+          "to": "butler_diary",
+          "choice_id": "pick_lock",
+          "choice_label": "撬锁开抽屉"
+        },
+        {
+          "to": "butler_diary",
+          "choice_id": "force_drawer",
+          "choice_label": "强撬抽屉"
+        },
+        {
+          "to": "out_butler",
+          "choice_id": "leave_room",
+          "choice_label": "退出去"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:done_butler",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "butler_diary",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "管家日记",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n抽屉里是一本日记，前半本被撕掉了，只剩最近几页。字迹一页比一页赶：\n\n子爵是越来越疯了，领地上死了那么多人，他还一封封往外送邀请函。\n\n这些人倒是全须全尾地活着回去了，可纸包不住火。\n\n十年前镇上做过那一场弥撒，人人都说是那场弥撒把孩子的事压下去的。荒唐。停下来的真正原因他知道，只是不能写在这本子里。\n\n他是不是该早点离开这里——可是仪式还没有学会。\n\n这种力量，他也要拿到。\n\n保险柜的密码他记全了：九、七、二、零。最后一位是子爵自己嘀咕出来的，她走的那一年，个位；他连这个都记不住。\n\n当你们读完日记、决定下一步，这一幕结束。",
+      "transitions": [
+        {
+          "to": "butler_deal",
+          "choice_id": "confront_butler",
+          "choice_label": "拿日记找管家"
+        },
+        {
+          "to": "out_butler",
+          "choice_id": "hide_diary",
+          "choice_label": "放回日记"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "read_butler_diary"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:diary_read",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "butler_deal",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "管家条件",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n管家看到日记时，脸先是白了，然后慢慢恢复成那副无可挑剔的礼貌。\n\n【口径·管家】不再演：只承认你看了他的日记，只问你要什么；开价前先立一句规矩——别开得太满，他给出去的都要拿回来。语气平，不威胁，也不解释自己为什么肯谈。\n\n他把手拢进袖子，等你开口。楼下有人在上楼梯，脚步声停在半层。\n\n【检定】看他的脸：心理学·普通。成功——脸白那一下不是装的，他是真的怕这本东西被人看见；失败——他把表情收得太快，你只看见礼貌。谈条件可再要一样：话术·困难，成功——他多让一步（多给一样东西或缩短时间），失败——他收回一步，价钱变贵。  当条件谈定或谈崩、他把路让开或者收回，这一幕结束。",
+      "transitions": [
+        {
+          "choice_id": "bd_pass",
+          "choice_label": "带我去三楼",
+          "to": "butler_deal_pass",
+          "conditions": []
+        },
+        {
+          "choice_id": "bd_lure",
+          "choice_label": "调开楼梯口",
+          "to": "butler_deal_lure",
+          "conditions": []
+        },
+        {
+          "choice_id": "bd_debt",
+          "choice_label": "先记这笔",
+          "to": "butler_deal_debt",
+          "conditions": []
+        },
+        {
+          "choice_id": "bd_walk",
+          "choice_label": "谈不成就走",
+          "to": "butler_deal_walk",
+          "conditions": []
+        }
+      ],
+      "on_complete": [],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "boar_fight",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "银壳裂开",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n它撞过来的第一下顶空了，第二下擦着肋侧过去，衣服被撕开一道口子。银壳在棍棒下裂开，碎屑落进花里，像一层很薄的金属箔。\n\n它侧身倒下时，背脊的硬壳已经碎成几块，边缘锋利，内侧还带着体温。\n\n这样的东西抬回城堡，管家只会皱眉说是野物变异，子爵连看都不会来看一眼。可你想起花田最深处那株高花上的银翼，想起那尊上了银漆的雕像、想起镇上说的那些死法——这些东西之间，好像有一条你还没抓住的线。\n\n当这头东西不再动、你们决定离开北花海，这一幕结束。",
+      "transitions": [
+        {
+          "to": "hub_outdoor_day2_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_hub_outdoor_day2_2",
+          "choice_label": "继续查看楼外（第二处）"
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_night2",
+          "choice_label": "继续查看楼外（第三处）"
+        },
+        {
+          "to": "night2",
+          "choice_label": "回房，等他回来吃晚饭",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "go_night2"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "day_third_floor_blocked",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "白天楼梯口",
+      "description": "本场在场：汉斯；其余是无名路人。\n\n你刚踏上第三级台阶，那个壮汉就横过一条手臂，动作不快，但把整条楼梯挡严了。\n\n【口径·保镖】只说三楼是子爵的私人层；说您要有事他替您通报，要上去得有人带。声音很平，不推人，也不把话说死。\n\n他没有推你，也没有把话说死；但他记住了你。今天这架楼梯不会再给你第二次理由。\n\n楼上有人走动，地板轻轻响了一声。\n\n【检定】跟保镖要一步：话术·普通。成功——他手臂松半寸，够你说完一句话再决定拦不拦；失败——他不动，并且记住你上去过。\n\n当保镖让开路、请你下楼，或者把话说僵，这一幕结束。",
+      "transitions": [
+        {
+          "to": "out_third",
+          "choice_id": "step_back",
+          "choice_label": "退下来"
+        },
+        {
+          "to": "day_ask_viscount",
+          "choice_id": "ask_viscount",
+          "choice_label": "求见子爵",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:viscount_out",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "day_butler_ask",
+          "choice_id": "ask_butler",
+          "choice_label": "求管家方便",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:viscount_out",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "guard_fight",
+          "choice_id": "force_way",
+          "choice_label": "硬闯"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:done_third",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "day_ask_viscount",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "求见子爵",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n守卫没有答话，转身上去了。过了一会儿，下来的是管家。\n\n【口径·管家】只转述子爵的问话——什么事；然后站在高两级的地方补一句：说清楚，他或许见你；说不清，就别怪他不见。手拢在袖子里，说完就等，不催不问。\n\n楼上有一扇门开着，光从里面漏出来。\n\n【检定】把话说清楚：说服·普通。成功——管家真的回去问，子爵肯在书房门口听你两句；失败——管家替你回掉，说子爵在忙。理由说得空（只是想见见、想聊聊），检定带惩罚骰。  当管家回话、门开或者门关，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day_study_short",
+          "choice_id": "ask_schedule",
+          "choice_label": "问邀请函行程"
+        },
+        {
+          "to": "upper_floor_rebuff",
+          "choice_id": "ask_wife",
+          "choice_label": "问夫人的事"
+        },
+        {
+          "to": "out_third",
+          "choice_id": "never_mind",
+          "choice_label": "说没什么"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": []
+    },
+    {
+      "id": "day_study_short",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "书房门口的空档",
+      "description": "本场在场：郝曼子爵（家族名郝曼，身份子爵）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n门里有人应了一声，让你进来。\n\n书房的门开着。他坐在桌后，桌上摊着几份文书，手边压着一本装帧古怪的旧书。封皮没有书名，只压着一枚银蝶纹；不翻开，只能看见装帧。他没有让你坐，也没有让你退出去。\n\n【口径·子爵】只肯听，不肯答自己：你说他就听着，答话极短、极随意；问完就低头翻那叠文书，翻到一半起身走进里间，只让你等一等。\n\n门没有关。屋里只剩你，和那本旧书。\n\n当子爵走进里间、把你一个人留在屋里，这一幕结束。",
+      "transitions": [
+        {
+          "to": "study"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:audience",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "day_butler_ask",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "管家条件·昼",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n【口径·管家】只说子爵在忙，再说楼上更不该有人；两句都是平语气，不解释，也不让路。停一下之后自己留一道口子——客人要真有事，也不是不能通融——然后等你开口。\n\n他没有走开，也没有让路。你看见他袖口里那串钥匙，钥匙上没有灰。\n\n当管家让开路、或者你转身下楼，这一幕结束。",
+      "transitions": [
+        {
+          "to": "study",
+          "choice_id": "pay_off",
+          "choice_label": "许他好处"
+        },
+        {
+          "to": "upper_floor_rebuff",
+          "choice_id": "bluff",
+          "choice_label": "说子爵准的"
+        },
+        {
+          "to": "out_third",
+          "choice_id": "drop_it",
+          "choice_label": "算了"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:done_third",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "lunch_departure",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "第二天·午饭（子爵出门）",
+      "description": "本场在场：郝曼子爵（子爵）、奥尔登（管家）、汉斯（白天当班保镖）、托马斯（车夫）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n十二点半，午饭摆在长桌上。子爵来得准时，气色比昨天还好，刀叉用得很轻。\n\n饭吃到一半，他把杯子放下，说城里衙门那边今年的税册对不上数，下午他亲自去一趟，晚饭前回来。这话他说得像公事，不看你。\n\n他起身，管家替他披上外套。双胞胎里的哥哥已经等在门口，车夫把马车赶到了台阶下。\n\n临出门，他回头看了一眼楼梯，只说三楼不用打扫、客人也不必上去，说完就走，不等回答。\n\n马车出了南门。台阶下的马栏里只剩两匹马，另两个槽位空着，草料添得满满的。宅子里忽然松下来——管家去了后厨，佣人各回各位。\n\n管家在台阶上多站了一会儿，看着车影拐过花田才回身。等他转过来，脸上又是那副笑。\n\n当车轮声拐过花田，这一幕结束。",
+      "transitions": [
+        {
+          "to": "hub_outdoor_day2"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "phase:act",
+            "value": "day"
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:viscount_out",
+            "value": true
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:half",
+            "value": "pm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hub_outdoor_day2",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "第二天楼外",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n子爵的马车已经拐过花田，看不见了。\n\n城堡外的面积比楼内大得多：大厅南门出去是后花园；花园西头一道小门出去是花田；花园东头是马栏。\n\n北花海是花海靠城堡的这一段，也叫花田，被人打理过：花高及膝，行间踩得出小道，蝶密得不躲人。再往南、一直铺到镇子北口的，才是没人管的南花海——花齐腰高，没有路，走过去要三个钟头。\n\n钟敲过一点。午后光线很好，蝶群浮在花上，飞得低，落在草叶上不肯起来。到晚饭还有五个钟头，够走三处。\n\n当你们选定院子里先去哪里，这一幕结束。",
+      "transitions": [
+        {
+          "to": "garden",
+          "choice_id": "visit_garden",
+          "choice_label": "去花园"
+        },
+        {
+          "to": "flower_field",
+          "choice_id": "visit_flower",
+          "choice_label": "去北花海"
+        },
+        {
+          "to": "day_third_floor_blocked",
+          "choice_id": "try_third_pm",
+          "choice_label": "再上三楼",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:done_third",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "night2",
+          "choice_id": "wait_night",
+          "choice_label": "回屋等晚饭"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2o:slot",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "后花园",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n后花园修得极好，花木的排布不像欣赏，像某种规矩。西头一道小门通花田，东头出去是马栏。\n\n靠墙的一段地面颜色比别处深，草长得也矮，像被反复踩过又被填平。\n\n【检定】看靠墙那一段地面：侦查·普通。成功——草被反复踩过又填平，土比别处松，土色发暗，石板的一角露出来；失败——只当是园丁走出来的路。\n\n当你们在花园里查完、准备离开，这一幕结束。",
+      "transitions": [
+        {
+          "to": "cellar_door",
+          "choice_id": "search_garden",
+          "choice_label": "花圃里找"
+        },
+        {
+          "to": "out_garden",
+          "choice_id": "leave_garden",
+          "choice_label": "离开花园"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2o:done_garden",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cellar_door",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "地窖入口",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n挖下去半尺，露出一块石板的边缘。石板下有锁扣，锈得厉害，但扣环上有一层新油。\n\n【检定】弄开石板：力量·困难；两个人一起撬带奖励骰，先撬松一角再撬整块也带奖励骰。成功——石板挪开，锁扣上的新油露出下面被磨亮的铜；失败——石板纹丝不动，手掌磨破，声响传出去（接 cellar_loud）。\n\n当你们决定开或不开，这一幕结束。",
+      "transitions": [
+        {
+          "to": "cellar_loud",
+          "choice_id": "force_door",
+          "choice_label": "硬顶开"
+        },
+        {
+          "to": "cellar",
+          "choice_id": "pick_lock",
+          "choice_label": "撬锁"
+        },
+        {
+          "to": "out_garden",
+          "choice_id": "give_up",
+          "choice_label": "记下位置"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "cellar_loud",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "石板的响声",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n石板被撬开的声音传得很远。\n\n先是宅子里有门开了，然后是脚步声，一个人的，顺着石阶往下走——楼里有人听见了，往下走。\n\n石阶往下，冷气从底下涌上来，带着一点甜腥味。\n\n当你们钻进地窖、掩上门，这一幕结束。",
+      "transitions": [
+        {
+          "choice_id": "slip_in",
+          "to": "cellar",
+          "choice_label": "赶在他下来前钻进地窖、掩上门"
+        },
+        {
+          "choice_id": "fight_servants",
+          "to": "cellar_fight",
+          "choice_label": "站在窖口，等下来的人"
+        },
+        {
+          "choice_id": "back_out",
+          "to": "out_garden",
+          "choice_label": "把石板盖回去，退回花园"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "garden:cellar_opened",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "cellar",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "地窖里的残念",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n下面很黑，空气里有铁锈和陈年蜡烛的味道。石壁上钉着旧铁环，地上有拖行的痕迹，一直延伸到最里面。\n\n最里面靠墙只有一具人形的壳，银色，表面像结了一层霜，一碰就掉渣。看得出是女性，肚子还很大，像是死前还怀着孩子。\n\n靠里的地方，光照不到，有影子在动。\n\n地窖里没有活人。带着那枚铁吊坠的人，会先听见一声很轻的「……郝曼」，再看见一个极淡的女人轮廓——她不说话，不指路，也不回答。轮廓只出现一瞬，随即消散。\n\n【检定】看着那具银壳：SAN 0/1d3。成功——你站得住，能看清她的脸和隆起的肚子；失败——胃里翻上来，退到台阶上喘，耽误一个钟点，且今天不能再下地窖。理智归零按 g09 退场。\n\n当地窖里的景象看完、你们准备离开，这一幕结束。",
+      "transitions": [
+        {
+          "to": "cellar_after"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "entered_cellar"
+        },
+        {
+          "type": "progress_event",
+          "kind": "objective_completed",
+          "id": "learn_truth"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "garden:wife_remains_seen",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cellar_after",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "半破碎的茧",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你伸手碰那具银壳。指尖一压，壳面就碎了，像结霜的薄片簌簌落了一地。\n\n碎片里只剩一个半破碎的茧，拳头大小，裂口里还带着一点银色的湿光。你把它收进袋里时，掌心有一点凉，凉意慢慢往上爬，像被什么记住了一下。\n\n当你们收起茧、退回花园，这一幕结束。",
+      "transitions": [
+        {
+          "to": "hub_outdoor_day2_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_hub_outdoor_day2_2",
+          "choice_label": "继续查看楼外（第二处）"
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_night2",
+          "choice_label": "继续查看楼外（第三处）"
+        },
+        {
+          "to": "night2",
+          "choice_label": "回房，等他回来吃晚饭",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "go_night2"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "item:broken_cocoon",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "flower_field",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "北花海",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n这里是北花海，贴着古堡墙根的一段花田：花高及膝，行间有踩出来的小道，蝶群在膝盖高度浮着，走近了也不躲人。\n\n再往南、一直铺到镇子北口的，才是没人管的南花海：花齐腰高，没有路，蝶也少得多。\n\n花田里没有散落的银翼。只有最深处那株最高的花上，停着一片银色的蝶翼；它比周围的蝶翅都完整，边缘泛着薄铁一样的冷光。\n\n那株花比周围高出半头；风过时整片花田都在动，只有它不动。\n\n当你们从花田边退回小径，这一幕结束。",
+      "transitions": [
+        {
+          "to": "flower_wings",
+          "choice_id": "pick_wing",
+          "choice_label": "取银翼"
+        },
+        {
+          "to": "out_flower",
+          "choice_id": "leave_field",
+          "choice_label": "退回花田边",
+          "conditions": []
+        },
+        {
+          "to": "silver_boar",
+          "choice_id": "go_boar",
+          "choice_label": "深入北花海",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:done_boar",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2o:done_flower",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "flower_wings",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "银蝶蝶翼",
+      "description": "你走到北花海最深处那株最高的花前。整片北花海只有这一片银翼，停在最高一簇花冠上；别的花茎、地面都没有第二片。\n\n你伸手取下它：入手比想象的重，边缘硬得像薄铁，翅面却完整得没有一道缺口。对着光看，翅脉里有极细的纹路，排布不像昆虫，倒像某种织物的经纬。\n\n你收起它的时候，周围的蝶群忽然安静了一瞬；身后那株高花轻轻晃了一下——那时没有风。\n\n当你们收起银翼、退回小径，这一幕结束。",
+      "transitions": [
+        {
+          "to": "hub_outdoor_day2_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_hub_outdoor_day2_2",
+          "choice_label": "继续查看楼外（第二处）"
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_night2",
+          "choice_label": "继续查看楼外（第三处）"
+        },
+        {
+          "to": "night2",
+          "choice_label": "回房，等他回来吃晚饭",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "go_night2"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "item:wing",
+            "value": true
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:silver_wings_known",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "silver_boar",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "银化野猪",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n北花海最深处，贴着古堡墙根，花高过膝，花丛忽然被撞开，一头小野猪冲出来。它比同类大一圈，背脊覆着一层银色硬壳，眼睛浑浊，嘴角挂着白沫。它不逃，低头直冲你。\n\n你可以迎上去，也可以退开；退开时它不追，只在你身后拱土。\n\n当它低头冲过来、或者你们退开，这一幕结束。",
+      "transitions": [
+        {
+          "to": "boar_fight",
+          "choice_id": "fight_boar",
+          "choice_label": "动手"
+        },
+        {
+          "to": "out_flower",
+          "choice_id": "back_off",
+          "choice_label": "退开"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2o:done_boar",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "night2",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "第二天晚上，六点半",
+      "description": "本场在场：郝曼子爵（子爵）、奥尔登（管家）、库尔特（夜里当班保镖）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n六点半，晚饭上桌的时候，南门那边有了车灯。\n\n子爵下车时身上带着一路的风尘，靴跟沾着别处的泥。他在门厅跟管家说了几句，声音不大；过来传话的仆人说，是税——今年领地的税册在城里的衙门对不上，他亲自跑了一趟才压下去。这是真的，他没有必要在这件事上撒谎。\n\n他坐下吃饭，吃得比平时少。快撤盘的时候，他抬头看你，第一次没有笑，只说这几天辛苦你了、明天一早让人送你回镇上——不留、不问、也不解释为什么改主意。\n\n管家在他耳边低声说了几句，很短。他抬眼往楼上看了一下，什么也没有问，起身说累了，先歇了。\n\n双胞胎里的哥哥去了马厩那边值夜，楼梯口还是弟弟一个人。\n\n七点过一刻，楼上那扇门关上。宅子里静下来，静得能听见香灰落。\n\n当你们退到楼梯口，这一幕结束。",
+      "transitions": [
+        {
+          "to": "night2_hub"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "phase:act",
+            "value": "night"
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:viscount_out",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "night2_hub",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "夜里古堡",
+      "description": "本场在场：奥尔登（管家）、库尔特（夜里当班保镖）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n夜里钟敲了八下。宅子安静下来，走廊的烛火只剩一半。\n\n子爵上了三楼就没再下来，门关着，里头一点声音也没有。\n\n走廊里的甜香比白天更浓，压在舌根；闻着不呛，只是太阳穴一阵阵发紧。\n\n楼里还醒着的只剩管家，和楼梯拐角那一个保镖——双胞胎里的弟弟；哥哥在马厩那边。\n\n走廊尽头上三楼，三楼外头是天台。三楼的门没有上锁；锁着的是你能不能上去这件事。\n\n钟走到十二点之前，还来得及做三件事。\n\n当你们选定今夜先做什么，这一幕结束。",
+      "transitions": [
+        {
+          "to": "rooftop_night",
+          "choice_id": "go_rooftop",
+          "choice_label": "上天台"
+        },
+        {
+          "to": "third_floor_gate",
+          "choice_id": "go_third_floor",
+          "choice_label": "上三楼"
+        },
+        {
+          "to": "midnight",
+          "choice_id": "wait_midnight",
+          "choice_label": "等到零点"
+        },
+        {
+          "to": "escape_plan",
+          "choice_id": "leave_now",
+          "choice_label": "说现在走"
+        },
+        {
+          "to": "terrace_night",
+          "choice_id": "go_terrace_night",
+          "choice_label": "从露台爬上去",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:done_terrace",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "night:slot",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "rooftop_night",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "天台",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n天台上风很大，能看见整个好图曼：花田、马栏、镇子的灯。\n\n落地窗就在你身后，玻璃上只映着天台的暗——这扇窗直接通子爵的卧室，进出都不必经过走廊。\n\n顺着砖缝往下看，正好能落到二楼客房的露台——爬下去也行，只是得手脚并用。\n\n再往远处，花田中央那一小片比周围高，从上头看下去颜色深一块。\n\n当你们看够天台、回到窗内，这一幕结束。",
+      "transitions": [
+        {
+          "to": "bedroom",
+          "choice_id": "back_to_bedroom",
+          "choice_label": "回卧室"
+        },
+        {
+          "to": "out_roof",
+          "choice_id": "climb_down",
+          "choice_label": "爬下露台"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "night:done_roof",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "prelude_message",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "替管家传话",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n你说楼上的话你替他传。\n\n管家的眉毛动了一下，先说府里吩咐过谁也不许代传；看了你两秒，忽然改主意，让你上去、站在门口说，他在这儿听着。他不解释为什么改，只补一句他就在楼下。\n\n【检定】判断他为什么改口：心理学·困难。成功——他改主意是因为怕你自己上去，不如看着你上去；失败——看不出，只当他信你。\n\n当管家改口放行，这一幕结束。",
+      "transitions": [
+        {
+          "to": "study"
+        }
+      ]
+    },
+    {
+      "id": "prelude_library",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "说想看书房藏书",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n你说听说书房有一批旧书，想看看。\n\n管家把手背在身后，先说子爵的书不外借；停了一下才让一步：看看可以，书架第三列往里的别碰。他只划这一条线，别的不多说。\n\n【检定】判断他划的那条线：心理学·普通。成功——他划的是第三列往里，说明第三列往里确实有东西；失败——只记住不许碰。\n\n当管家允许你们看书，这一幕结束。",
+      "transitions": [
+        {
+          "to": "study"
+        }
+      ]
+    },
+    {
+      "id": "prelude_posset",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "送一杯热奶到卧室",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n你说子爵吩咐过睡前那杯热奶要送到房里，把杯子往前递了递。\n\n管家盯着杯子看了很久，久到杯口那层热气都散了，最后才侧身，只说放在床头、别的话不要说。他没有接杯子，也没有问是谁让你送的。\n\n【检定】看他盯着杯子的那几秒：心理学·困难。成功——他不是在查这杯奶，是在算让不让你进那道门；失败——只当他谨慎。\n\n当管家让开门口，这一幕结束。",
+      "transitions": [
+        {
+          "to": "bedroom"
+        }
+      ]
+    },
+    {
+      "id": "third_floor_gate",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "三楼理由",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n楼梯口很窄。管家站在一半的位置，手上没有钥匙，只是站着。\n\n【口径·管家】只说子爵这会儿不见客，说您有什么需要可以跟他说；不驱赶、不解释，等着你给理由。\n\n管家要听的是理由，不是脚步声。\n\n【检定】给管家一个理由：说服·普通。成功——他让开半步，等你先动；失败——他请你下楼，且这一晚不再听第二个理由。理由落在三条路上（替管家传话、说想看书房藏书、送热奶）带奖励骰；理由含糊带惩罚骰。\n\n当管家让开或拦下你们，这一幕结束。",
+      "transitions": [
+        {
+          "to": "prelude_message",
+          "choice_id": "butler_message",
+          "choice_label": "带管家口信"
+        },
+        {
+          "to": "prelude_library",
+          "choice_id": "ask_library",
+          "choice_label": "去书房查书"
+        },
+        {
+          "to": "prelude_posset",
+          "choice_id": "bring_posset",
+          "choice_label": "带热奶去"
+        },
+        {
+          "to": "third_show_diary",
+          "choice_id": "show_diary",
+          "choice_label": "给他看日记",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "castle:diary_read",
+              "value": true
+            }
+          ]
+        },
+        {
+          "to": "upper_floor_rebuff",
+          "choice_id": "just_look",
+          "choice_label": "只看不上前"
+        },
+        {
+          "to": "upper_floor_rebuff",
+          "choice_id": "knock_urgent",
+          "choice_label": "说急事求见"
+        },
+        {
+          "to": "guard_fight",
+          "choice_id": "force_way",
+          "choice_label": "硬闯"
+        },
+        {
+          "choice_id": "gate_butler_pass",
+          "choice_label": "管家在楼上",
+          "to": "study",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "castle:butler_pass",
+              "value": true
+            }
+          ]
+        },
+        {
+          "choice_id": "gate_guard_lured",
+          "choice_label": "楼梯口空了",
+          "to": "study",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "castle:guard_lured",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "night:done_third",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper_floor_rebuff",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "被请下来",
+      "description": "本场在场：奥尔登（管家）；当班保镖按当前时段为白天汉斯、夜里库尔特（只让一人出场）。其余是无名路人。本场只允许这些 speaker；“当班保镖/保镖”不是新 NPC。\n\n管家没有提高声音，只是往前走了半步，说这是子爵的私人层、客人不便，然后侧身让开楼梯，往下做了个请的手势。\n\n回到二楼时，你听见他在身后跟保镖说了句什么，很短。他记住了你的脸。\n\n楼梯还开着。你可以再说一句，也可以下楼。\n\n当你们退回二楼，这一幕结束。",
+      "transitions": [
+        {
+          "to": "out_study",
+          "choice_id": "back_down",
+          "choice_label": "退下去"
+        },
+        {
+          "to": "guard_fight",
+          "choice_id": "push_again",
+          "choice_label": "再上前",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "fight:guard_won",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "study",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "书房",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n书房用的是好木料：橡木、胡桃木、桃花心木，桌面嵌着金属与宝石。书架按主题分栏，最里面一列全是装帧古怪的旧书。\n\n书桌后面的墙，敲上去有一处回声是空的。\n\n书架最里面那一列旧书中间，夹着一张对折过几次的信纸，纸边发黄，露出一角。\n\n【检定】把那封信抽出来：侦查·普通（书脊夹得紧，硬拽会撕）。成功——是薇拉写给弟弟迪赫的信稿，写了一半就停了：宅子里夜里有人在花园走动、她怕，又说若她出了事，让他别来、别问、也别替她出头。没有寄出，迪赫从没见过这张纸。失败——只抽出一角，看见称呼「迪赫」和半句「花园」，正文卡在书脊里，要再花一个钟点。\n\n当你们查完书房、准备离开，这一幕结束。",
+      "transitions": [
+        {
+          "to": "study_secret",
+          "choice_id": "find_secret_room",
+          "choice_label": "找暗门",
+          "conditions": []
+        },
+        {
+          "to": "study_stack2",
+          "choice_id": "read_stack2",
+          "choice_label": "翻旧书",
+          "conditions": []
+        },
+        {
+          "to": "safe_attempt",
+          "choice_id": "open_safe",
+          "choice_label": "开保险柜",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "study:safe_opened",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "out_study",
+          "choice_id": "leave_study",
+          "choice_label": "离开书房",
+          "conditions": []
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "study_secret",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "暗室里的手稿",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n墙后是一间没有窗的小室，一张桌子，一盏不点的灯。桌上摊着一叠手稿。\n\n这叠写得端正，讲的是「以血为引，将已得之力分与他人，复收其生机」——用的是仪式的语言，但逻辑清楚得可怕。\n\n纸边有一行小字：「续在书房正本」。你想起书房书桌上那本装帧古怪的旧书。\n\n【检定】读这叠手稿：神秘学·普通。成功——看懂「以血为引、分与他人、复收其生机」是一条能续命的链，且后页注明正本在书房；失败——只看出是仪式的写法，具体怎么走不通，要再读一个钟点。\n\n当你们读完这叠手稿、退出暗室，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "choice_id": "next_day2_indoor2",
+          "choice_label": "继续查看楼内（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "choice_id": "next_lunch",
+          "choice_label": "去饭厅（午饭）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_2",
+          "choice_id": "next_outdoor_2",
+          "choice_label": "继续查看楼外（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "choice_id": "next_outdoor_3",
+          "choice_label": "继续查看楼外（第三处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2",
+          "choice_id": "go_night2_pm",
+          "choice_label": "回房，等他回来吃晚饭",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ],
+          "choice_id": "next_night2_hub_2",
+          "choice_label": "夜里继续查看（第二处）"
+        },
+        {
+          "to": "night2_hub_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ],
+          "choice_id": "next_midnight",
+          "choice_label": "夜里继续（第三处）"
+        },
+        {
+          "to": "midnight",
+          "choice_label": "等到零点",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "go_midnight"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "read_ritual"
+        },
+        {
+          "type": "progress_event",
+          "kind": "objective_completed",
+          "id": "learn_truth"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "study:ritual_seen",
+            "value": true
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:ritual_stack1",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "safe_open_forced",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "撬开的柜门",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n撬棍卡进门缝，铜皮先凹下去一块。你压下去的时候，柜体里发出一声闷响，整面墙都跟着震了一下。\n\n柜门开了。里面只有一样东西：一枚珠子，婴儿拳头大小，通体莹净。若带着那枚铁吊坠，你先看见珠子后面一个极淡的女人轮廓；她不动，也不说话。\n\n楼板把这一声传得很远。脚步声从二楼上来，不止一个人。\n\n当脚步声到了门口、你们必须决定怎么办，这一幕结束。",
+      "transitions": [
+        {
+          "to": "safe_fight",
+          "conditions": []
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "saw_egg"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "study:safe_opened",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "safe_attempt",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "保险柜前",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n保险柜嵌在书架侧面，转盘上有四位数字，铜面上有一层被反复摩挲的亮。\n\n【检定】撬保险柜：敏捷·困难（试密码不掷，猜错三次才惊动人）。成功——柜门开，里面只有那枚珠子；失败——转盘里“嗒”一声卡住，声音不小，直接接 safe_fight。\n\n当你们决定试密码、硬撬或收手，这一幕结束。",
+      "transitions": [
+        {
+          "to": "safe_open",
+          "choice_id": "try_code",
+          "choice_label": "试密码",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "castle:diary_read",
+              "value": true
+            }
+          ]
+        },
+        {
+          "to": "safe_open_forced",
+          "choice_id": "force_safe",
+          "choice_label": "硬撬"
+        },
+        {
+          "to": "out_study",
+          "choice_id": "leave_safe",
+          "choice_label": "收手"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "safe_open",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "保险柜",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n最后一位停在 0 上，锁芯轻轻一响。\n\n柜门开了，里面只有一样东西：一枚珠子，婴儿拳头大小，通体莹净，像一块会呼吸的玉。若带着那枚铁吊坠，你先看见珠子后面一个极淡的女人轮廓；她不动，也不说话。\n\n你去捏它，指尖一用力，它就虚化成不存在的状态；松手，它又在那里。\n\n当你们看见柜里的珠子、退开，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "choice_id": "next_day2_indoor2",
+          "choice_label": "继续查看楼内（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "choice_id": "next_lunch",
+          "choice_label": "去饭厅（午饭）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_2",
+          "choice_id": "next_outdoor_2",
+          "choice_label": "继续查看楼外（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "choice_id": "next_outdoor_3",
+          "choice_label": "继续查看楼外（第三处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2",
+          "choice_id": "go_night2_pm",
+          "choice_label": "回房，等他回来吃晚饭",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ],
+          "choice_id": "next_night2_hub_2",
+          "choice_label": "夜里继续查看（第二处）"
+        },
+        {
+          "to": "night2_hub_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ],
+          "choice_id": "next_midnight",
+          "choice_label": "夜里继续（第三处）"
+        },
+        {
+          "to": "midnight",
+          "choice_label": "等到零点",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "go_midnight"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "saw_egg"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "study:safe_opened",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "bedroom",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "子爵卧室",
+      "description": "本场在场：郝曼子爵（家族名郝曼，身份子爵）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n房间很大，落地窗，天花板高挑。床上有人——子爵侧身朝里睡着，被子拉到肩头，呼吸轻得几乎听不见。\n\n床头柜上摆着香料的制作工具，旁边散着没收拾的香料素材；还有一只空杯，杯底留着一圈明显干掉的暗红血迹。\n\n衣柜里挂着一排衣服：婴儿的、少年的、中年的、老年的，全都被穿过，全是旧物。\n\n抽屉里是几本日记，写得很碎。能翻到一页，字迹抖着，反复写自己又年轻了、又老了、这一次还能撑多久。\n\n落地窗没有关严，推开就是三楼的天台——不用绕走廊，也不用经过那个壮汉。\n\n当你们翻完卧室、退出去，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "choice_id": "next_day2_indoor2",
+          "choice_label": "继续查看楼内（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "choice_id": "next_lunch",
+          "choice_label": "去饭厅（午饭）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_2",
+          "choice_id": "next_outdoor_2",
+          "choice_label": "继续查看楼外（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "choice_id": "next_outdoor_3",
+          "choice_label": "继续查看楼外（第三处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2",
+          "choice_id": "go_night2_pm",
+          "choice_label": "回房，等他回来吃晚饭",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "rooftop_night",
+          "choice_id": "to_rooftop",
+          "choice_label": "推开落地窗，上天台",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:done_roof",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ],
+          "choice_id": "next_night2_hub_2",
+          "choice_label": "夜里继续查看（第二处）"
+        },
+        {
+          "to": "night2_hub_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ],
+          "choice_id": "next_midnight",
+          "choice_label": "夜里继续（第三处）"
+        },
+        {
+          "to": "midnight",
+          "choice_label": "等到零点",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "go_midnight"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "objective_completed",
+          "id": "learn_truth"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "ending_expelled",
+      "type": "ending",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "被扔出门外",
+      "description": "本场在场：奥尔登（管家）、汉斯（白天当班保镖）、库尔特（夜里当班保镖）、托马斯（车夫）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n保镖的动作比想象中快。你被按在楼梯扶手上，管家在一旁数到三，声音不高，像在念一份早已写好的规矩。行李是后来扔出来的，落在石子路上，箱扣摔开了，衣服散了一地。马车一路没停，把你送回咩木镇，车夫一句话也没说。\n\n如果动手更狠一些——打断骨头、见了血——那就是在镇口的诊所里醒来，少了一颗牙。管家把话带到了诊所：城堡不再接待你，后花园的入口也封了，你再没有回去的路。\n\n你被送走的时候，城堡的窗一扇一扇暗下去，只有三楼还亮着一盏灯。\n\n第三天凌晨，那盏灯也灭了。几天后镇上传来话：古堡空了，主人和仆人都不见了，屋里只剩一地碎渣。你被扔出来的那件行李，后来也没能要回来。\n\n【锚点】被按在楼梯扶手上，管家数到三；行李扔在石子路上；连夜送回咩木镇；三楼最后一盏灯；第三天凌晨灯灭，古堡人尽数不见、只剩碎渣",
+      "transitions": [],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:ending",
+            "value": "expelled"
+          }
+        },
+        {
+          "type": "progress_event",
+          "kind": "objective_completed",
+          "id": "leave_alive"
+        }
+      ]
+    },
+    {
+      "id": "midnight",
+      "type": "scene",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "第三天凌晨·零点",
+      "description": "【时间】第三天 00:00；不是上午。\n\n本场没有固定 NPC；其余是无名路人。\n\n零点前一刻，空气忽然变重，像有人在耳边吸了一口气。\n\n楼上的灯全亮了，又一盏一盏灭下去。整座城堡的灯同时暗了一下，花田方向的银光全部腾起来，像一场倒着下的雪，朝楼上聚过去。\n\n楼上传来一声很轻的裂响，像蛋壳——它在这栋宅子里待过，也在柜子里待过；这一次，它回了那间书房。\n\n楼下的大门开着，风从门缝里灌进来，吹得楼梯口的灯晃了一下——门一直没有锁。\n\n钟敲了十二下，一下一下，中间没有停顿。\n\n当零点的钟声落下，这一幕结束。\n\n零点钟声一落，本场立即结束，下一幕就是天台。不要在三楼楼梯口安排管家、保镖或任何阻拦；楼下的人已经退场/睡着，不再拦截玩家。",
+      "transitions": [
+        {
+          "to": "rooftop_boss"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "hatching"
+        },
+        {
+          "type": "progress_event",
+          "kind": "objective_completed",
+          "id": "stay_three_nights"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:hatch_state",
+            "value": "hatched"
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "phase:act",
+            "value": "finale"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rooftop_boss",
+      "type": "decision",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "天台梦虫",
+      "description": "本场在场：郝曼子爵（家族名郝曼，身份子爵）、梦虫；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。管家、保镖不在场，不得出现“楼梯口阻拦/追上楼”的描写。\n\n先是一层半透的壳，接着撑成一个半人高的虫体，半透明，里面能看见旋绕的银丝。它没有五官，只有一片会开合的口器。\n\n风把香灰吹起来，一股甜味压在胸口，闷得人想咳。\n\n子爵站在它旁边，银色已经漫到脖颈，像一尊正在化的蜡像。\n\n【口径·子爵】这时不再绕：只说你来得正好，说它要醒了，说这一次他不想再一个人。三句都平，不带恨，也不求人。\n\n如果那三样还在你身上，它们这时同时有了反应：袋里的半破碎茧隔着布发凉，凉意一路爬到手腕；吊坠贴着胸口沉了一下，像有人在另一头拽；指间那片银翼立起来，硬得割手。三样都朝着同一处使力——那张还没张开的口器。\n\n它们比你先认出了它。\n\n【检定】它撑起来的那一下：SAN 1/1d6。成功——手不抖，能立刻决定打、跑，还是把三样按到它身上；失败——第一轮只能后退或僵住，不能攻击。理智归零按 g09 退场。\n\n当你们决定迎战、转身就跑，或者把三样按到它身上，这一幕结束。\n\n【节点口径】本节点只做选择，不结算结果。\n玩家说“把三样按上去/封印/压住它” → 只登记 seal_moth，不得写它缩回去，不得发“梦虫卵”，不得标任务完成；结果只在 seal_attempt / seal_done 结算。\n玩家说“打/开枪/攻击” → fight_moth；玩家说“跑/撤/离开” → flee_castle。\n本节点只做 SAN 1/1d6；“把三样按上去”的敏捷检定只在 seal_attempt 里做，不得在 rooftop_boss 把它归为格斗攻击，也不得做无目标攻击检定。\n\n三件不齐时，不判断缺哪一件，只写一句：“你感觉缺少什么东西才能封印它。”不得写“你缺茧/缺吊坠/缺翼”，也不得写“还差一件”。",
+      "transitions": [
+        {
+          "to": "seal_attempt",
+          "choice_id": "seal_moth",
+          "conditions": [
+            {
+              "key": "item:broken_cocoon",
+              "value": true,
+              "type": "world.fact_equals"
+            },
+            {
+              "key": "town:has_locket",
+              "value": true,
+              "type": "world.fact_equals"
+            },
+            {
+              "key": "item:wing",
+              "value": true,
+              "type": "world.fact_equals"
+            }
+          ],
+          "choice_label": "按三样封印"
+        },
+        {
+          "to": "boss_fight",
+          "choice_id": "fight_moth",
+          "choice_label": "迎战梦虫"
+        },
+        {
+          "to": "escape",
+          "choice_id": "flee_castle",
+          "choice_label": "转身就跑"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "boss_fight",
+      "type": "decision",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "梦虫",
+      "description": "本场只有梦虫；郝曼不参战，管家、保镖不在场。\n\n它先动了。一片银丝像鞭子抽过来，空气被撕开的声音比疼痛先到。天台的砖在它身下发软，像被泡过的纸。\n\n它没有脸，只有一张开合的口器；每一次挥击，银丝都从它身体里抽出来又收回去。打在它身上，那层半透明的皮就凹下去一块，再慢慢鼓回来。\n\n当你们决定打到它不动，还是边打边退，这一幕结束。\n\n【节点口径】梦虫还有血、还能动时，不得出现“打到它不动”，只能写“继续战斗/边打边退/撑不住倒下”。\n只有叙述已经明确写出“梦虫 HP=0/倒地/不再动”后，才允许选 boss_win 进 aftermath_win。",
+      "transitions": [
+        {
+          "choice_id": "boss_win",
+          "choice_label": "它已倒地",
+          "to": "aftermath_win",
+          "conditions": []
+        },
+        {
+          "choice_id": "break_off",
+          "choice_label": "边打边退",
+          "to": "boss_withdraw",
+          "conditions": []
+        },
+        {
+          "choice_id": "boss_fall",
+          "choice_label": "撑不住了",
+          "to": "ending_slain",
+          "conditions": []
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "boss_withdraw",
+      "type": "scene",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "铁梯",
+      "description": "本场在场：郝曼子爵（家族名郝曼，身份子爵）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n你松手，往后退。铁梯在脚下响，一级一级，替数着拍子。\n\n银丝抽在背脊上，衣料裂开一道口子。你没有回头，因为回头就会看见那张口器凑得多近。\n\n子爵站在楼梯拐角，没有追。银色从袖口爬到下颌，他抬手指了指下面，像在送客。\n\n最后一级台阶上你摔了一跤，灯滚出去很远，光在墙上一晃一晃，照出一排挂着的旧画像——画里人的眼睛都朝这边。\n\n当你们退到三楼走廊，这一幕结束。",
+      "transitions": [
+        {
+          "to": "ending_withdraw"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "objective_completed",
+          "id": "leave_alive"
+        }
+      ]
+    },
+    {
+      "id": "ending_withdraw",
+      "type": "ending",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "活着回来",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n天没亮你就出了大门。花田里没有蝴蝶，只有露水，裤脚全湿透了。\n\n镇上第一班车还没到。站长抬头问一句是不是这就走，你说是。他撕了张票，没多问。\n\n你没有蜕壳，也没有能拿给人看的东西。伤在背脊上，结了痂，痒了一个冬天。\n\n几天后，你在报纸的小角上看到一行，才知道那是第三天凌晨的事：好图曼古堡主人与仆役一夜之间尽数不见，宅中只剩一层银灰与碎渣，桌上的饭菜还没撤。没有人被列为嫌犯，也没有人被列为死者。\n\n【锚点】天亮前出门、裤脚全湿；站长只问一句；没有蜕壳也没有证据；几天后报纸：古堡人一夜不见、只剩银灰碎渣",
+      "transitions": [],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:ending",
+            "value": "withdraw"
+          }
+        },
+        {
+          "type": "progress_event",
+          "kind": "objective_completed",
+          "id": "leave_alive"
+        }
+      ]
+    },
+    {
+      "id": "aftermath_win",
+      "type": "scene",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "第三天凌晨",
+      "description": "本场在场：郝曼子爵（家族名郝曼，身份子爵）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n它塌下去，壳在地砖上碎成一片片银灰，风一吹就散了。\n\n天台另一头，子爵的身体也塌了——不是倒下，是瘪下去，像一件被人穿旧了、终于脱下来的衣服。银从袖口、领口、眼眶里退出去，汇成一道细流，落进碎壳里，然后什么都没有了。\n\n他最后抬了一下眼，看向你，像是想说什么。你听见的只有一口气。没有办法救——到这一步，能救的已经不在他身上。\n\n花田那边的银光一片片落下，像退潮。走廊里传来椅子倒地的声音、咳嗽、有人喊另一个人的名字——那些昏睡着的人正在醒。\n\n当天光亮起、你们还站着，这一幕结束。",
+      "transitions": [
+        {
+          "to": "loot_molt"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "moth_quelled"
+        }
+      ]
+    },
+    {
+      "id": "escape",
+      "type": "scene",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "跑",
+      "description": "本场在场：郝曼子爵（家族名郝曼，身份子爵）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n你转身走了。它没有抬头。\n\n身后那圈银丝一根根松下去，收回去，像谁把一件没织完的东西放回筐里。子爵站在原地看着你，没有出声，也没有跟上来——它对你没有兴趣。\n\n楼梯没有变软，走廊也没有变长。你一路下去，大门是开着的。\n\n当你们走出大门，这一幕结束。",
+      "transitions": [
+        {
+          "to": "egg_recalled"
+        }
+      ]
+    },
+    {
+      "id": "ending_slain",
+      "type": "ending",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "银色的空壳",
+      "description": "本场在场：郝曼子爵（家族名郝曼，身份子爵）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n退到天台边的时候，你已经数不清身上有几处伤。最后一次回头，子爵站在天台中央，银色从眼眶里流出来，像哭。\n\n你没能退下天台的铁梯。\n\n你倒下的时候，走廊里还有人没有醒——他们再也没有醒。第三天凌晨，整座城堡安静下来，只剩下衣服、鞋子和一地碎渣；子爵也在其中，瘪成一件空了的衣裳。\n\n镇上的人后来只说：好图曼的古堡空了，主人和仆役一个没剩。没有人知道，最里面那堆衣服里，有一件是外面来的客人穿的。\n\n【锚点】数不清几处伤；子爵在天台中央、银色从眼眶流出；没能退下天台的铁梯；堡里未醒的人再没醒，只剩衣物与碎渣；镇上人只说古堡空了，最里面那堆衣服里有一件是客人的",
+      "transitions": [],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:ending",
+            "value": "slain"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ending_flee",
+      "type": "ending",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "跑出蝶之乡",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n天亮时你在去火车站的土路上。身后没有追兵，城堡那边很安静。\n\n你在镇上住了两天，等往南的车。走前的那个早上，卖报的孩子在街上喊：好图曼的古堡夜里出了事，主人没了，警察进去转了一圈，什么也没查出来。\n\n上车前，有一只蝶停在你的行李上，翅膀翻过来——是银色的。你把它抖掉了。火车开动之后，窗玻璃上又贴了一只，翅膀一样是银的。它跟着这趟车，一直到站。\n\n你没有再看它。站台上人来人往，没有人知道你去过哪里，也没有人问你为什么一直看着自己的手。\n\n【锚点】天亮时在土路上；在镇上住两天；走前那个早上卖报孩子喊古堡夜里出了事、主人没了、警察没查出来；行李上停过银蝶，抖掉后车窗又贴一只，跟到站",
+      "transitions": [],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:ending",
+            "value": "flee"
+          }
+        },
+        {
+          "type": "progress_event",
+          "kind": "objective_completed",
+          "id": "leave_alive"
+        }
+      ]
+    },
+    {
+      "id": "loot_molt",
+      "type": "scene",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "梦虫的蜕壳",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n梦虫塌下去的时候没有声音。银丝一根根断掉，落在地上，剩下的是贴在石板上的一层壳——半透明，薄得能看见自己手指的影子。\n\n摸上去比室温高一点，像刚从谁身上褪下来。\n\n当你们取下蜕壳、走向大门，这一幕结束。",
+      "transitions": [
+        {
+          "to": "ending_clear"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "progress_event",
+          "kind": "milestone_reached",
+          "id": "got_molt"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:molt_taken",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ending_clear",
+      "type": "ending",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "回程的火车",
+      "description": "本场在场：奥尔登（管家）、汉斯（白天当班保镖）、库尔特（夜里当班保镖）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n回程的火车上，车厢里的人照旧在交谈、打盹、削苹果，还是没有一个人看向你。窗外花海一闪而过，蝶群贴着车窗飞。\n\n你走的时候，管家站在大门口，身后是一群活着的、脸色很差的人——仆人在哭，保镖坐在台阶上，手抖得点不着烟。他们都醒了。只有子爵没有——第三天凌晨，他瘪成一件空了的衣裳，你就在几步之外，什么也做不了。\n\n你想起天台上那层碎掉的壳，想起它塌下去时几乎没有声音。这一次，它没有醒透。下一次未必。\n\n你把蜕壳收进内袋，薄薄的一层，贴着胸口，比体温高一点。\n\n【锚点】第三天凌晨打完梦虫；子爵瘪成空壳；管家与仆人活着、醒了；带走蜕壳；回程火车与花海",
+      "transitions": [],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:ending",
+            "value": "clear"
+          }
+        },
+        {
+          "type": "progress_event",
+          "kind": "objective_completed",
+          "id": "leave_alive"
+        }
+      ]
+    },
+    {
+      "id": "deh_eavesdrop",
+      "type": "decision",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "角落自语",
+      "description": "本场在场：迪赫（薇拉的弟弟）、玛尔达（店主）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n你在靠窗的位子坐下，要了一杯最便宜的。迪赫就坐在靠墙那张桌子旁，隔着一张桌子自言自语。\n\n【口径·迪赫·自语】只说得成半句：姐姐的名字、该死的郝曼、她说回来就回来。然后手伸进怀里又收回来，低声念一句「关于你，我只有这个了」。\n\n他没有看你，也没有把东西拿出来。\n\n当你听完那几句自语、起身离开，这一幕结束。",
+      "transitions": [
+        {
+          "to": "town_s2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_town_s2",
+          "choice_label": "再去第二处"
+        },
+        {
+          "to": "town_s3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_town_s3",
+          "choice_label": "再去第三处"
+        },
+        {
+          "to": "town_exit",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "next_town_exit",
+          "choice_label": "准备离镇"
+        },
+        {
+          "to": "deh_locket",
+          "choice_id": "ask_locket",
+          "choice_label": "叫住迪赫问"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:deh_secret",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "town_s2",
+      "type": "decision",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "再走一处",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你去了一处，回来还早。一点之前，还够再走两个地方——广场、警察局、餐馆、车马行，从广场都走得到。\n\n要离镇，先去车马行坐车，或到广场北口走花海；这里不直接发车。\n\n当你们选定下一处，这一幕结束。",
+      "transitions": [
+        {
+          "to": "town_square",
+          "choice_id": "go_square",
+          "choice_label": "去广场看雕像",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:done_square",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "town_stable",
+          "choice_id": "go_stable",
+          "choice_label": "去车马行",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:done_stable",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "town_restaurant",
+          "choice_id": "go_restaurant",
+          "choice_label": "去餐馆",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:done_restaurant",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "town_police",
+          "choice_id": "go_police",
+          "choice_label": "去警察局",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:done_police",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "town_exit",
+          "choice_id": "leave_town_early",
+          "choice_label": "准备离镇"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:slot",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "town_exit",
+      "type": "decision",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "镇口",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你把该问的都问完了。镇口是离镇的确认点：要坐车，先去镇东口的车马行；要走路，必须从广场北口出镇、穿过南花海。这里不自动替玩家选“步行”，也不把“步行穿花海”指回广场。\n\n【路线口径】去车马行问车、在镇口确认坐车或步行、回镇上再看看，是三件不同的事；只有玩家明确说“步行/从北口走/穿过花海”才进步行路线。",
+      "transitions": [
+        {
+          "to": "town_stable",
+          "choice_id": "go_stable",
+          "choice_label": "去车马行问车/雇车"
+        },
+        {
+          "to": "town_transport_confirm",
+          "choice_id": "go_transport_confirm",
+          "choice_label": "在镇口确认坐车或步行"
+        },
+        {
+          "to": "walk_to_castle",
+          "choice_id": "walk_to_castle",
+          "choice_label": "从北口步行穿过南花海（三小时）"
+        },
+        {
+          "to": "town_s2",
+          "choice_id": "return_s2",
+          "choice_label": "回镇上再看看（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "town_s3",
+          "choice_id": "return_s3",
+          "choice_label": "回镇上再看看（第三处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": []
+    },
+    {
+      "id": "out_servants",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "仆人房门口",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你退到走廊上，把门轻轻带上。\n\n当你们回到走廊，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_day2_indoor2",
+          "choice_label": "继续查看楼内（第二处）"
+        },
+        {
+          "to": "lunch_departure",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_hub_outdoor_day2",
+          "choice_label": "去饭厅（午饭）"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "out_butler",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "管家房门口",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你把门还原成原来的角度，退到走廊上，手心有点潮。\n\n当你们回到走廊，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_day2_indoor2",
+          "choice_label": "继续查看楼内（第二处）"
+        },
+        {
+          "to": "lunch_departure",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_hub_outdoor_day2",
+          "choice_label": "去饭厅（午饭）"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "out_third",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "三楼楼梯口",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你退回楼梯转角，楼上的门没有再开。\n\n当你们回到楼梯转角，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "choice_id": "next_day2_indoor2",
+          "choice_label": "继续查看楼内（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "choice_id": "next_lunch",
+          "choice_label": "去饭厅（午饭）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_2",
+          "choice_id": "next_outdoor_2",
+          "choice_label": "继续查看楼外（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "choice_id": "next_outdoor_3",
+          "choice_label": "继续查看楼外（第三处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "to": "night2",
+          "choice_id": "go_night2_pm",
+          "choice_label": "回房，等他回来吃晚饭",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "day2_indoor2",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "上午剩一处",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n钟敲了十下。离午饭还有两个多钟头，还能再看一处。二楼：画像走廊两侧，西端是客房（露台那根排水管通着天台），东段是管家房间，尽头右手是展览室；一楼：大厅、佣人房。走廊里静得能听见钟摆声。\n\n也可以直接去饭厅。\n\n当你们选定下一处，这一幕结束。",
+      "transitions": [
+        {
+          "to": "exhibition",
+          "choice_id": "visit_exhibition",
+          "choice_label": "去展览室",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:done_exhibition",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "portrait_corridor_2",
+          "choice_id": "visit_corridor_again",
+          "choice_label": "再去画像走廊",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:done_corridor",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "terrace",
+          "choice_id": "visit_terrace",
+          "choice_label": "去露台透气",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:done_terrace",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "servants_room",
+          "choice_id": "visit_servants",
+          "choice_label": "去佣人房",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:done_servants",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "butler_room",
+          "choice_id": "visit_butler_room",
+          "choice_label": "翻管家书桌",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:done_butler",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "day_third_floor_blocked",
+          "choice_id": "try_third_day",
+          "choice_label": "试上三楼",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:done_third",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "choice_id": "go_outside",
+          "choice_label": "去饭厅"
+        },
+        {
+          "to": "escape_plan",
+          "choice_id": "leave_before_end",
+          "choice_label": "说现在想走",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:slot",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "out_garden",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "花园边",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你从花圃里站起来，把土在裤腿上拍掉。\n\n当你们退回花园小径，这一幕结束。",
+      "transitions": [
+        {
+          "to": "hub_outdoor_day2_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_hub_outdoor_day2_2",
+          "choice_label": "继续查看楼外（第二处）"
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_night2",
+          "choice_label": "继续查看楼外（第三处）"
+        },
+        {
+          "to": "night2",
+          "choice_label": "回房，等他回来吃晚饭",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "go_night2"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "out_flower",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "花田边",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你退回花田边的小门里。身后的花丛晃了两下，没有东西跟过来。\n\n当你们退回花田边的小径，这一幕结束。",
+      "transitions": [
+        {
+          "to": "hub_outdoor_day2_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "next_hub_outdoor_day2_2",
+          "choice_label": "继续查看楼外（第二处）"
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "next_night2",
+          "choice_label": "继续查看楼外（第三处）"
+        },
+        {
+          "to": "night2",
+          "choice_label": "回房，等他回来吃晚饭",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "go_night2"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "hub_outdoor_day2_2",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "下午·有余",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n钟敲了三点。日头偏过墙头，还有时间。后花园、花田、野花海，你们都走熟了；晚饭前还能再看两处，或者干脆回房等他回来。\n\n当你们选定下一处，这一幕结束。",
+      "transitions": [
+        {
+          "to": "garden",
+          "choice_id": "visit_garden",
+          "choice_label": "去花园",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:done_garden",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "flower_field",
+          "choice_id": "visit_flower",
+          "choice_label": "去北花海",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:done_flower",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "day_third_floor_blocked",
+          "choice_id": "try_third_pm",
+          "choice_label": "再上三楼",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:done_third",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "night2",
+          "choice_id": "wait_night",
+          "choice_label": "回屋等晚饭"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2o:slot",
+            "value": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hub_outdoor_day2_3",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "下午·最后",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n钟敲了五下，日头偏西。宅子里开始有动静——后厨在准备晚饭，管家在门厅那边吩咐人摆桌子。\n\n还能再看一处，再晚就赶不上他回来了。\n\n你抬头看了一眼三楼：那扇窗亮着灯，可他还没回来。那盏灯一直亮着，像宅子自己在等一个钟点。\n\n当你们选定最后一处，这一幕结束。",
+      "transitions": [
+        {
+          "to": "garden",
+          "choice_label": "去花园",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:done_garden",
+              "value": false
+            }
+          ],
+          "choice_id": "go_garden"
+        },
+        {
+          "to": "flower_field",
+          "choice_label": "去北花海",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:done_flower",
+              "value": false
+            }
+          ],
+          "choice_id": "go_flower_field"
+        },
+        {
+          "to": "day_third_floor_blocked",
+          "choice_id": "try_third_pm",
+          "choice_label": "再上三楼",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:done_third",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "night2",
+          "choice_label": "回屋等晚饭",
+          "choice_id": "go_night2"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2o:slot",
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "third_show_diary",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "日记摊开",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n你把日记摊在他面前。他的手停在半空，很久没有落下去，最后只让你跟他走、别出声。\n\n当管家带你们走向书房，这一幕结束。",
+      "transitions": [
+        {
+          "to": "study"
+        }
+      ]
+    },
+    {
+      "id": "out_roof",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "天台边",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你回到窗台内侧，把窗关到只留一条缝。\n\n当你们回到窗内，这一幕结束。",
+      "transitions": [
+        {
+          "to": "night2_hub_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ],
+          "choice_id": "next_night2_hub_2",
+          "choice_label": "夜里继续查看（第二处）"
+        },
+        {
+          "to": "night2_hub_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ],
+          "choice_id": "next_midnight",
+          "choice_label": "夜里继续（第三处）"
+        },
+        {
+          "to": "midnight",
+          "choice_label": "等到零点",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "go_midnight"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "out_study",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "书房门口",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你把书房的门带上，走廊里那盏灯还在原处亮着。\n\n当你们带上门、回到走廊，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "choice_id": "next_day2_indoor2",
+          "choice_label": "继续查看楼内（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "choice_id": "next_lunch",
+          "choice_label": "去饭厅（午饭）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_2",
+          "choice_id": "next_outdoor_2",
+          "choice_label": "继续查看楼外（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "choice_id": "next_outdoor_3",
+          "choice_label": "继续查看楼外（第三处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2",
+          "choice_id": "go_night2_pm",
+          "choice_label": "回房，等他回来吃晚饭",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_2",
+          "choice_id": "next_night2_hub_2",
+          "choice_label": "夜里继续查看（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_3",
+          "choice_id": "next_midnight",
+          "choice_label": "夜里继续（第三处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            }
+          ]
+        },
+        {
+          "to": "midnight",
+          "choice_id": "go_midnight",
+          "choice_label": "等到零点",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "night2_hub_2",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "零点前",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n钟敲了十下。楼上没有动静，管家回房了，走廊里只剩烛火。\n\n钟摆声比刚才清楚。你数了两遍，才发觉自己一直在听它。\n\n还能再做两件——天台还去得成；三楼若还没试过，也还去得成。\n\n当你们选定下一件，这一幕结束。",
+      "transitions": [
+        {
+          "to": "rooftop_night",
+          "choice_id": "go_rooftop",
+          "choice_label": "上天台",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:done_roof",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "third_floor_gate",
+          "choice_id": "go_third_floor",
+          "choice_label": "上三楼",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:done_third",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "midnight",
+          "choice_id": "wait_midnight",
+          "choice_label": "等到零点"
+        },
+        {
+          "to": "escape_plan",
+          "choice_id": "leave_now",
+          "choice_label": "说现在走"
+        },
+        {
+          "to": "terrace_night",
+          "choice_id": "go_terrace_night",
+          "choice_label": "从露台爬上去",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:done_terrace",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "night:slot",
+            "value": 2
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:viscount_out",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "night2_hub_3",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "近零点",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n十一点半，快到十二点了。宅子里最后一点声音也停了，连马厩那边都不再有响动。\n\n后颈的汗毛立着，像有人贴着耳朵，一直没有说话。花田方向的银光连成一片，比白天亮得多。\n\n只剩一件事的工夫，钟就会敲十二下。\n\n当你们选定最后一件事，这一幕结束。",
+      "transitions": [
+        {
+          "to": "rooftop_night",
+          "choice_label": "上天台",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:done_roof",
+              "value": false
+            }
+          ],
+          "choice_id": "go_rooftop_night"
+        },
+        {
+          "to": "third_floor_gate",
+          "choice_label": "上三楼",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:done_third",
+              "value": false
+            }
+          ],
+          "choice_id": "go_third_floor_gate"
+        },
+        {
+          "to": "midnight",
+          "choice_label": "等到零点",
+          "choice_id": "go_midnight"
+        },
+        {
+          "to": "escape_plan",
+          "choice_label": "说现在走",
+          "choice_id": "go_escape_plan"
+        },
+        {
+          "to": "terrace_night",
+          "choice_id": "go_terrace_night",
+          "choice_label": "从露台爬上去",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "night:done_terrace",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "night:slot",
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "town_s3",
+      "type": "decision",
+      "chapter_id": "town",
+      "visibility": "public",
+      "name": "最后一段",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n日头快升到头顶。最后这点时间只够再走一处——广场、餐馆、警察局、车马行——然后就必须动身：要么回镇东口的车马行雇车，要么从镇北口穿过花海走过去。\n\n当你们选定最后一处，这一幕结束。",
+      "transitions": [
+        {
+          "to": "town_square",
+          "choice_id": "go_square",
+          "choice_label": "去广场看雕像",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:done_square",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "town_stable",
+          "choice_id": "go_stable",
+          "choice_label": "去车马行",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:done_stable",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "town_restaurant",
+          "choice_id": "go_restaurant",
+          "choice_label": "去餐馆",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:done_restaurant",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "town_police",
+          "choice_id": "go_police",
+          "choice_label": "去警察局",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:done_police",
+              "value": false
+            }
+          ]
+        },
+        {
+          "to": "town_exit",
+          "choice_id": "leave_town_late",
+          "choice_label": "准备离镇"
+        }
+      ],
+      "choice_mode": "exclusive",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:slot",
+            "value": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "escape_plan",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "现在就走",
+      "description": "本场在场：奥尔登（管家）、托马斯（车夫）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n你说现在就走。\n\n管家把手里的东西放下，没有拦，只说这个时辰车夫不肯跑长途；客房已经收拾好了，何必赶这一夜。子爵若在，多半也是这句话——再住一夜，明早我送你到车站。两个人都没有动怒，只是笑容收了起来。\n\n车可以套，门可以开。你走得掉——只是你带走的东西、说得出的话，是另一回事。\n\n当你们选定怎么走，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "choice_id": "next_day2_indoor2",
+          "choice_label": "再看楼内",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "choice_id": "next_lunch",
+          "choice_label": "去饭厅",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_2",
+          "choice_id": "next_outdoor_2",
+          "choice_label": "再看楼外（二）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "choice_id": "next_outdoor_3",
+          "choice_label": "再看楼外（三）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2",
+          "choice_id": "go_night2_pm",
+          "choice_label": "回房等晚饭",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "escape_evidence",
+          "choice_label": "带证据走",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "garden:wife_remains_seen",
+              "value": true
+            }
+          ],
+          "choice_id": "go_escape_evidence"
+        },
+        {
+          "to": "escape_empty",
+          "choice_label": "空手先走",
+          "choice_id": "go_escape_empty"
+        },
+        {
+          "to": "night2_hub",
+          "choice_label": "留下再看看",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 1
+            }
+          ],
+          "choice_id": "go_night2_hub"
+        },
+        {
+          "to": "night2_hub_3",
+          "choice_label": "留下（近零点）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 2
+            }
+          ],
+          "choice_id": "go_night2_hub_3"
+        },
+        {
+          "to": "midnight",
+          "choice_label": "留下（等零点）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 3
+            }
+          ],
+          "choice_id": "go_midnight"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "escape_evidence",
+      "type": "scene",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "带走的东西",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你没走大路。花海齐腰深，露水把裤腿浸透，怀里那点东西硌得肋骨发疼。你在镇上等到天亮，才上了第一班火车；把材料摊在膝盖上，一样一样数清楚：一本抄下来的日记、几页手稿，还有一个半破碎的茧。\n\n当你们上了第一班火车，这一幕结束。",
+      "transitions": [
+        {
+          "to": "ending_testify"
+        }
+      ]
+    },
+    {
+      "id": "escape_empty",
+      "type": "decision",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "空手",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你只带了行李。走廊里没有人，你从侧门出去，没有回头。\n\n当你们从侧门出去、没有回头，这一幕结束。",
+      "transitions": [
+        {
+          "to": "egg_recalled",
+          "choice_id": "nothing_on_you",
+          "choice_label": "继续走"
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "ending_testify",
+      "type": "ending",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "证词",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n你把材料交给了城里的一家报社。稿子登出来的时候，名字被改过，地点写得含糊，但银和地窖两个词留下来了。\n\n那年冬天，去好图曼的客人少了一半。开春之后，又多了起来——古堡换了主人，据说是远房亲戚，四十岁上下，气色好得不像这个年纪。\n\n第三天凌晨之后，原来那些人一个也没有再出现过。宅子里打扫出来的东西装了几车，镇上人说那是烧过的石灰——一层银灰，和扫不干净的碎渣。\n\n你偶尔会梦见那片花海。梦里没有人叫你，只有很轻的翅膀声，一下，又一下，像在数日子。你醒来时，窗外天刚亮，枕边那叠抄稿是凉的。\n\n【锚点】材料交给报社；留下银和地窖；冬天客人少一半、开春又多；古堡换了主人、四十上下；原班人一个没再出现，扫出几车银灰与碎渣",
+      "transitions": [],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:ending",
+            "value": "testify"
+          }
+        },
+        {
+          "type": "progress_event",
+          "kind": "objective_completed",
+          "id": "leave_alive"
+        }
+      ]
+    },
+    {
+      "id": "guard_fight",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "楼梯口的壮汉",
+      "description": "本场在场：白天汉斯、夜里库尔特（按当前时段只让一人出场）。其余是无名路人。本场只允许当班的那一个 speaker；“当班保镖/保镖”不是新 NPC。\n\n他比你高半个头，肩膀把楼梯口填满。你把话说到一半，他已经下来了。拳头带着风声，楼梯扶手被撞得发响。\n\n楼梯口只够两个人站。你退半步，背就贴上墙——他没停。\n\n当他倒下去、或者你撑不住，这一幕结束。",
+      "choice_mode": "exclusive",
+      "transitions": [
+        {
+          "choice_id": "guard_win",
+          "to": "guard_beaten",
+          "choice_label": "他倒下了，我跨过去往上走"
+        },
+        {
+          "choice_id": "guard_down",
+          "to": "ending_expelled",
+          "choice_label": "我撑不住，被打倒"
+        }
+      ]
+    },
+    {
+      "id": "guard_beaten",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "楼梯上没有人了",
+      "description": "本场在场：白天汉斯、夜里库尔特（按当前时段只让一人出场）。其余是无名路人。本场只允许当班的那一个 speaker；“当班保镖/保镖”不是新 NPC。\n\n他顺着墙滑下去，坐在地上喘，一只手臂还抬着想挡。血从他的眉毛往下流，滴在台阶上，很快被地毯吸掉。\n\n他没有喊人，只说你迟早会后悔，声音很闷。\n\n楼梯空着。三楼的门就在上面，没有锁——子爵从不锁门，他只锁人。\n\n书房的门半开着。楼上安静得不正常。\n\n当你们跨过他、走上三楼，这一幕结束。",
+      "transitions": [
+        {
+          "to": "study"
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "fight:guard_won",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cellar_fight",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "窖口的提灯人",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n先下来的是个提灯的年轻男仆。他把灯举高，照你的眼，另一只手已经抄起了门闩。灯光在石阶上晃，影子被拉得很长。\n\n他没有喊人，楼梯上面也没有第二个脚步声。\n\n当他不再动、或者你被按住，这一幕结束。",
+      "choice_mode": "exclusive",
+      "transitions": [
+        {
+          "choice_id": "win_cellar",
+          "to": "cellar",
+          "choice_label": "我把他拖到一边，下地窖"
+        },
+        {
+          "choice_id": "lose_cellar",
+          "to": "out_garden",
+          "choice_label": "我被拖上花园"
+        }
+      ]
+    },
+    {
+      "id": "butler_deal_pass",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "三楼的门",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n管家把袖口拉平，从内袋里摸出一枚铜钥匙，放在你手边的桌沿上。\n\n【口径·管家】交代得很短：你上来的时候他在楼梯口等你，只你一个人上来，别让他看见你手里有这把钥匙。说完把钥匙又收回去。\n\n他要的回报只有一件：书房书桌上那本仪式书的正本，你替他带下来；别问他要它做什么，问了只说照做。\n\n当他把约定说完、重新戴上那副礼貌的脸，这一幕结束——约定彻底谈成，第二叠归他，谁也不欠谁。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:butler_pass",
+            "value": true
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:butler_ally",
+            "value": true
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:ritual_stack2",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "butler_deal_lure",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "楼梯口一小时",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n【口径·管家】说这些时声音很轻，像在说天气：楼梯口那位他熟，子爵一上楼那人就得下去吃口热的，一个钟头；那一个钟头里楼梯口没有人，够你上去也够你下来；别在楼上弄出声音，楼里不止你一双耳朵。\n\n他要的回报同样轻：下来的时候，书桌上那本仪式书的正本替他带下来。\n\n一个钟头的约定谈成：今晚，楼梯口会空出一个钟头。正本归他，第二叠不必再由你操心。\n\n当你们把这一小时记下，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "choice_id": "later_indoor",
+          "choice_label": "记下看楼内",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "choice_id": "later_outdoor",
+          "choice_label": "去饭厅",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:guard_lured",
+            "value": true
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:butler_ally",
+            "value": true
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:ritual_stack2",
+            "value": true
+          }
+        }
+      ],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "butler_deal_debt",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "记着这笔",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n他看了你一会儿，像在重新称你的分量，问你什么都不要？\n\n【口径·管家】然后说好，他记着；你哪天想起要什么再来找他，到那时候价钱就不一样了。说这话时他是笑的，笑得很客气。\n\n他把日记的一页折回去，动作轻得像在收一副牌。\n\n当他把日记收进袖子、让开门口，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "day2:butler_leverage",
+            "value": true
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:butler_ally",
+            "value": true
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:ritual_stack2",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "butler_deal_walk",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "谈不成",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n他只说随你，把日记合上，放回书桌抽屉，像什么都没发生过。\n\n【口径·管家】然后补一句：这本东西最好别再让他看见第二次。语气不重，但没有余地。\n\n他侧身让开门口，等你出去。\n\n当他侧身让开、你走出门口，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "on_complete": []
+    },
+    {
+      "id": "safe_fight",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "门口的人",
+      "description": "本场在场：按当前时段为汉斯或库尔特（只让一人出场，speaker 必须写具体人名）。其余是无名路人。本场只允许当班的那一个 speaker；“当班保镖/保镖”不是新 NPC。\n\n门是被撞开的，他的背把门也挡死了。来人没有问话，先伸手去够柜门上的把手，另一只手已经握住了枪管。\n\n【口径·保镖】只说放下、把它放回去、他可以当没看见。说完不等回答。\n\n【检定】这一场先攻：敏捷·普通，成功——你先动，第一击带奖励骰；失败——他先抬手，你只能闪避。\n\n当他抬起枪、你必须决定怎么办，这一幕结束。",
+      "transitions": [
+        {
+          "to": "safe_after",
+          "conditions": []
+        }
+      ],
+      "on_complete": []
+    },
+    {
+      "id": "safe_after",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "安静下来的那一会儿",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n他倒下了，身子把门口堵了一半。楼里忽然很静。静到你数完自己的心跳，走廊那头才又有脚步声。\n\n当走廊那头的人走到门口、推开门，这一幕结束。",
+      "transitions": [
+        {
+          "to": "safe_quiet",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "castle:butler_ally",
+              "value": true
+            }
+          ]
+        },
+        {
+          "to": "safe_viscount",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "castle:butler_ally",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "on_complete": []
+    },
+    {
+      "id": "safe_viscount",
+      "type": "decision",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "子爵在门口",
+      "description": "本场在场：郝曼子爵（家族名郝曼，身份子爵）、奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n来的是两个人。子爵走在前面，外衣披着，头发没有梳好；管家跟在他半步后面，手拢在袖子里，一句话也不说。\n\n他先看地上的人，再看你手里的珠子。\n\n【口径·子爵】只问一句：你把它拿出来，是想替我省一次麻烦，还是想替你自己省一次。问得慢，不等人答，也不提高声音。\n\n他没有叫人来——人已经来了。他只是伸出手，掌心朝上，那只手很干净，指甲修得整齐，抖也没抖。  当珠子交出去或者留在你手里、他转身，这一幕结束。",
+      "transitions": [
+        {
+          "to": "safe_viscount_give",
+          "choice_id": "vis_give",
+          "choice_label": "交珠子",
+          "conditions": []
+        },
+        {
+          "to": "safe_viscount_refuse",
+          "choice_id": "vis_keep",
+          "choice_label": "不给",
+          "conditions": []
+        }
+      ],
+      "on_complete": [],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "safe_quiet",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "没有人上来",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n楼里安静得不像话。脚步声在二楼停了一下，又退回去了——像是有人在上到一半的时候改了主意，把另一个人按住了。\n\n你把珠子握在手里，手心被硌得发疼。\n\n当你把珠子收好、决定下一步去哪，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "to": "midnight",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "on_complete": []
+    },
+    {
+      "id": "safe_viscount_give",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "他把珠子收进袖口",
+      "description": "本场在场：郝曼子爵（家族名郝曼，身份子爵）、奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n珠子落进他掌心，他连看都没多看，拇指一合，就进了袖口。\n\n他只说刚才的事他当没发生，让你回房去。说完侧身让门，像在送一位客人。管家退到走廊上，先一步下楼去了。\n\n当他收下珠子、让开门，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "to": "midnight",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:egg_taken_known",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "safe_viscount_refuse",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "他不能把你怎么样",
+      "description": "本场在场：郝曼子爵（家族名郝曼，身份子爵）、奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n你没有把手伸出去。\n\n子爵看了你一会儿，那只手慢慢收回去，拢在袖子里。他的脸上没有怒气，只有一种很难看的耐心。\n\n【口径·子爵】不动怒，只把话说死：先问你能拿它做什么，再点破镇上的警察连话都说不清、迪赫连自己的门都关不住；然后说自己不碰你，剩下的时辰别再让他看见；最后看一眼你的手，说愿意拿着就拿着，它认的不是你。\n\n他没有叫保镖。你自己退到楼梯口，一步一步下去，脚后跟磕在台阶边上。\n\n当你退到楼梯口、他不再看你，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "to": "midnight",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:egg_refused",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "study_stack2",
+      "type": "scene",
+      "chapter_id": "day2",
+      "visibility": "public",
+      "name": "续写的那一叠",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n书桌上那本装帧古怪的旧书，后半截是续写：字迹潦草，墨迹新得多。\n\n在分出去的力量里掺一味特制的熏香，让它「自己散掉」。写这行字的人已经不敢再把力量真分出去了——他在止损。\n\n字迹和暗室那一叠不是一只手。这一页只写办法：掺熏香、让它散——至于他为什么肯让力量就这么没了，纸上一句没提。\n\n知道这条不等于能做：香料、分量、火候都要现场齐备；缺一样，只能由守秘人按 CoC 裁定。\n\n书页边缘留着一处空位，像被人抽走过一叠。\n\n当你们读完这一叠、决定下一步去哪，这一幕结束。",
+      "transitions": [
+        {
+          "to": "day2_indoor2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "lunch_departure",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "am"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 1
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "hub_outdoor_day2_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 2
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "world:half",
+              "value": "pm"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "day2o:slot",
+              "value": 3
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "day"
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_2",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "night2_hub_3",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "to": "midnight",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "phase:act",
+              "value": "night"
+            },
+            {
+              "type": "world.fact_equals",
+              "key": "night:slot",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "castle:ritual_stack2",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "castle_gate_late",
+      "type": "scene",
+      "chapter_id": "day1",
+      "visibility": "public",
+      "name": "古堡门口（步行来的）",
+      "description": "本场在场：奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n你把邀请函递过去。管家看了一眼天，又看了一眼你裤脚上的泥。\n\n他只说你是走过来的，不让你在大厅多站，让你先上楼歇一歇、晚饭开席他让人来请。说完就领路，不问路上如何。\n\n楼梯在正对门的地方，三楼的口子上站着个壮汉。二楼走廊西头那间客房的门开着，屋里已经点上了香。\n\n当管家领你上楼，这一幕结束。\n\n【入口口径】本节点只接步行路线（walk_to_castle）。坐车到堡应进 castle_gate，不应在 castle_gate_late 写“走来的/裤脚有泥”。",
+      "transitions": [
+        {
+          "to": "guest_room"
+        }
+      ],
+      "on_complete": []
+    },
+    {
+      "id": "egg_recalled",
+      "type": "scene",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "口袋里空了",
+      "description": "本场没有固定 NPC；其余是无名路人。\n\n天快亮时你到了镇上。你摸了一下口袋——空的。\n\n你没有拿过它——可你还是把口袋翻了一遍，把行李倒在站台的长椅上。什么都没有。掌心只剩一点很细的银灰，像从皮肤里渗出来的。\n\n你回头看了一眼前来路。城堡的方向没有灯，也没有声音。镇上的人说，那晚之后，堡里再没见有人出来。\n\n它认的不是你。\n\n当第一班车进站，这一幕结束。",
+      "transitions": [
+        {
+          "to": "ending_flee"
+        }
+      ],
+      "on_complete": []
+    },
+    {
+      "id": "seal_attempt",
+      "name": "按回去",
+      "type": "scene",
+      "description": "本场在场：郝曼子爵（家族名郝曼，身份子爵）、梦虫；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。管家、保镖不在场。\n\n你把半破碎的茧按在它脚下的壳上。裂口里的银质渗出来，那层半透明的皮就往里收了一块——它认得这个。\n\n吊坠按在壳上，铁的温度传过去，那张开合的口器停在半开的地方。\n\n最后是那片银翼，盖住口器。硬得像薄铁的边压下去，银丝一根根松开，缩回去。\n\n【检定】把三样按到它身上：敏捷·普通（只是把东西放上去，不需要懂它是什么）。\n成功——它缩成拳头大小，通体莹净，像一块会呼吸的玉，你没有受伤。\n失败——它把你掀退，HP-1d6；但三样仍压在口器上，本幕仍以它缩回去结束。\n\n封印是否成立不取决于这次敏捷；敏捷只决定你是否被反伤。这一幕结束时，它一定已经缩回去。",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "item:broken_cocoon",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "item:wing",
+            "value": false
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "town:has_locket",
+            "value": false
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "to": "seal_done"
+        }
+      ],
+      "chapter_id": "finale",
+      "visibility": "public"
+    },
+    {
+      "id": "seal_done",
+      "name": "那一夜",
+      "type": "scene",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "description": "【时间】第三天 06:50；天亮。\n\n本场在场：郝曼子爵（家族名郝曼，身份子爵）、奥尔登（管家）；其余是无名路人。本场只允许这些 speaker；身份称呼不等于新 NPC。\n\n它缩下去的时候没有声音。银丝一根根松开，收回去，缩成拳头大小，通体莹净，像一块会呼吸的玉，落在石板上，不再动，也不再张。\n\n子爵站在原地看着它。他没有走过来，也没有出声。站了很久，衣服里像有什么被抽走了，人跟着矮下去，最后瘪成一件空了的衣裳，搭在石板边上。\n\n天亮时你下了楼，把那块玉放回楼上一只匣子里，合上。仆役们陆续醒过来，揉着眼睛，说不清自己是什么时候睡着的；管家站在楼梯口，看看你，又看看楼上，没有问。\n\n你没有带走它，也没有带走别的。走到大门口，太阳刚出来。\n\n当你们走出古堡大门，这一幕结束。",
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:sealed",
+            "value": true
+          }
+        },
+        {
+          "type": "progress_event",
+          "kind": "objective_completed",
+          "id": "get_relics"
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:hatch_state",
+            "value": "sealed"
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "to": "ending_seal"
+        }
+      ]
+    },
+    {
+      "id": "ending_seal",
+      "type": "ending",
+      "chapter_id": "finale",
+      "visibility": "public",
+      "name": "匣中的玉",
+      "description": "【时间】第三天 07:00；天亮。\n\n本场没有固定 NPC；其余是无名路人。\n\n那块玉/茧已经封进楼上的匣子，合上。仆役陆续醒过来，揉着眼睛，说不清自己是什么时候睡着的；管家站在楼梯口，看见你，没有问。\n\n你空手走出古堡大门；没有带走它，也没有带走别的。\n\n【锚点】第三天 07:00；天亮；玉/茧封进匣子并合上；仆役醒来；管家在楼梯口看见你；空手走出古堡大门",
+      "transitions": [],
+      "on_complete": [
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:ending",
+            "value": "seal"
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:sealed",
+            "value": true
+          }
+        },
+        {
+          "type": "world_op",
+          "op": {
+            "op": "set_fact",
+            "key": "world:hatch_state",
+            "value": "sealed"
+          }
+        },
+        {
+          "type": "progress_event",
+          "kind": "objective_completed",
+          "id": "leave_alive"
+        }
+      ]
+    },
+    {
+      "id": "town_transport_confirm",
+      "type": "decision",
+      "chapter_id": "town",
+      "visibility": "public",
+      "optional": false,
+      "name": "镇口确认",
+      "description": "本场在场：托马斯（车夫，只有在车马行一侧时出场）；其余是无名路人。本场只允许这些 speaker。\n\n这里是镇口/车马行门口的最后确认点。玩家只是问价、犹豫、回车马行或回镇上，都不算上车；只有亲口说“上车、出发、去古堡”，才选 board_carriage。要走路，必须明确说“从北口走/步行/穿过南花海”。\n\n【路线口径】不要因为玩家问过车就把人送进 carriage_ride；也不要因为玩家站在镇口就默认步行。玩家没开口之前，不替玩家选。",
+      "transitions": [
+        {
+          "to": "carriage_ride",
+          "choice_id": "board_carriage",
+          "choice_label": "上车，去古堡（一点发车，两小时）"
+        },
+        {
+          "to": "walk_to_castle",
+          "choice_id": "walk_from_transport",
+          "choice_label": "从北口步行穿过南花海（三小时）"
+        },
+        {
+          "to": "town_stable",
+          "choice_id": "ask_stable_again",
+          "choice_label": "回车马行再问车"
+        },
+        {
+          "to": "town_s2",
+          "choice_id": "return_town_s2",
+          "choice_label": "回镇上再看看（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "town_s3",
+          "choice_id": "return_town_s3",
+          "choice_label": "回镇上再看看（第三处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "on_complete": [],
+      "choice_mode": "exclusive"
+    },
+    {
+      "id": "town_restaurant_after",
+      "type": "decision",
+      "chapter_id": "town",
+      "visibility": "public",
+      "optional": false,
+      "name": "饭后离店",
+      "description": "本场在场：迪赫（薇拉的弟弟）、玛尔达（店主）；其余是无名路人。本场只允许这些 speaker。\n\n你只是吃饭，没有搭话。吃完起身；接下来决定下一处或离镇。这里不会自动把玩家推到迪赫桌边，也不会把“只吃饭”当成搭话。\n\n【路线口径】按 town:slot 只开放一条：第一处后去第二处，第二处后去第三处，第三处后准备离镇。",
+      "transitions": [
+        {
+          "to": "town_s2",
+          "choice_id": "after_s2",
+          "choice_label": "吃完，去下一处（第二处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "to": "town_s3",
+          "choice_id": "after_s3",
+          "choice_label": "吃完，去下一处（第三处）",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "to": "town_exit",
+          "choice_id": "after_exit",
+          "choice_label": "吃完，准备离镇",
+          "conditions": [
+            {
+              "type": "world.fact_equals",
+              "key": "town:slot",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "on_complete": [],
+      "choice_mode": "exclusive"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "stay_three_nights",
+      "name": "在古堡待到第三天凌晨",
+      "visibility": "public",
+      "node_ids": [
+        "castle_gate",
+        "castle_gate_late",
+        "night1",
+        "day2_wake",
+        "midnight",
+        "aftermath_win"
+      ]
+    },
+    {
+      "id": "learn_truth",
+      "name": "弄清银蝶与子爵的真相",
+      "visibility": "public",
+      "node_ids": [
+        "town_square",
+        "cellar",
+        "study_secret",
+        "bedroom"
+      ]
+    },
+    {
+      "id": "get_relics",
+      "name": "用三件回应之物完成封印",
+      "visibility": "public",
+      "node_ids": [
+        "deh_stolen",
+        "deh_fight",
+        "deh_locket",
+        "cellar_after",
+        "flower_wings",
+        "seal_attempt",
+        "seal_done"
+      ]
+    },
+    {
+      "id": "leave_alive",
+      "name": "活着坐上离开好图曼的火车",
+      "visibility": "public",
+      "node_ids": [
+        "boss_withdraw",
+        "escape",
+        "escape_empty",
+        "egg_recalled",
+        "ending_expelled",
+        "ending_flee",
+        "ending_clear",
+        "ending_withdraw",
+        "ending_testify",
+        "ending_seal"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "heard_admin",
+      "name": "读到邀请函",
+      "visibility": "public",
+      "node_ids": [
+        "prologue_platform"
+      ]
+    },
+    {
+      "id": "met_deh",
+      "name": "见到迪赫",
+      "visibility": "public",
+      "node_ids": [
+        "town_restaurant",
+        "deh_confront",
+        "deh_stolen",
+        "deh_fight",
+        "deh_house"
+      ]
+    },
+    {
+      "id": "got_locket",
+      "name": "取得全家福吊坠",
+      "visibility": "public",
+      "node_ids": [
+        "deh_stolen",
+        "deh_fight",
+        "deh_locket"
+      ]
+    },
+    {
+      "id": "read_butler_diary",
+      "name": "读到管家日记",
+      "visibility": "public",
+      "node_ids": [
+        "butler_diary"
+      ]
+    },
+    {
+      "id": "entered_cellar",
+      "name": "进入花园地窖",
+      "visibility": "public",
+      "node_ids": [
+        "cellar"
+      ]
+    },
+    {
+      "id": "read_ritual",
+      "name": "读到仪式手稿",
+      "visibility": "public",
+      "node_ids": [
+        "study_secret"
+      ]
+    },
+    {
+      "id": "saw_egg",
+      "name": "看见梦虫卵",
+      "visibility": "public",
+      "node_ids": [
+        "safe_open",
+        "safe_open_forced"
+      ]
+    },
+    {
+      "id": "hatching",
+      "name": "目睹梦虫孵化",
+      "visibility": "public",
+      "node_ids": [
+        "midnight"
+      ]
+    },
+    {
+      "id": "moth_quelled",
+      "name": "击退梦虫",
+      "visibility": "public",
+      "node_ids": [
+        "aftermath_win"
+      ]
+    },
+    {
+      "id": "got_molt",
+      "name": "取得梦虫的蜕壳",
+      "visibility": "public",
+      "node_ids": [
+        "loot_molt"
+      ]
+    }
+  ],
+  "world_seed": {
+    "entities": [
+      {
+        "entity_id": "location:town_square",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:town_stable",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:town_restaurant",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:deh_house",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:town_police",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:castle",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:hall",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:guest_room",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:portrait_corridor",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:exhibition",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:kitchen",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:servants_room",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:butler_room",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:garden",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:cellar",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:castle_stable",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:flower_field",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:rooftop",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:study",
+        "kind": "location"
+      },
+      {
+        "entity_id": "location:bedroom",
+        "kind": "location"
+      }
+    ],
+    "relations": [],
+    "facts": [
+      {
+        "key": "world:era",
+        "value": "蒸汽机略具规模的类推工业社会；好图曼未被工业影响"
+      },
+      {
+        "key": "world:harman",
+        "value": "郝曼子爵明面四十岁，实为百年前得梦虫卵者"
+      },
+      {
+        "key": "world:silver",
+        "value": "银质是子爵被改写的生命本质，银蝶、银壳、梦虫外壳同源"
+      },
+      {
+        "key": "world:ritual",
+        "value": "旧仪式为献祭焚尸，八年前改为熏香消散银质"
+      },
+      {
+        "key": "world:wife",
+        "value": "子爵夫人十年前的夜里死于花园地窖，残念与那一具银壳留在那里"
+      },
+      {
+        "key": "world:egg",
+        "value": "梦虫卵存于书房保险柜，四位密码 9720，管家日记末页记全四位"
+      },
+      {
+        "key": "world:hatching",
+        "value": "第三天凌晨零点梦虫孵化"
+      },
+      {
+        "key": "town:done_square",
+        "value": false
+      },
+      {
+        "key": "town:done_stable",
+        "value": false
+      },
+      {
+        "key": "town:done_restaurant",
+        "value": false
+      },
+      {
+        "key": "town:done_police",
+        "value": false
+      },
+      {
+        "key": "day2:done_exhibition",
+        "value": false
+      },
+      {
+        "key": "day2:done_corridor",
+        "value": false
+      },
+      {
+        "key": "day2:done_servants",
+        "value": false
+      },
+      {
+        "key": "day2:done_butler",
+        "value": false
+      },
+      {
+        "key": "day2:done_third",
+        "value": false
+      },
+      {
+        "key": "day2o:done_garden",
+        "value": false
+      },
+      {
+        "key": "day2o:done_flower",
+        "value": false
+      },
+      {
+        "key": "night:done_roof",
+        "value": false
+      },
+      {
+        "key": "night:done_third",
+        "value": false
+      },
+      {
+        "key": "world:deh",
+        "value": "迪赫是薇拉的亲弟弟（娘、姐姐、他，全家福上三个人）。他不是薇拉的追求者、不是旧情人；任何「当年给她递过花的人里有我」的说法都是错的。姐姐死后，母亲想去见最后一面，被郝曼拒在门外，回来郁郁而终。"
+      },
+      {
+        "key": "castle:butler_pass",
+        "value": false
+      },
+      {
+        "key": "castle:guard_lured",
+        "value": false
+      },
+      {
+        "key": "castle:butler_ally",
+        "value": false
+      },
+      {
+        "key": "world:viscount_out",
+        "value": false
+      },
+      {
+        "key": "world:egg_taken_known",
+        "value": false
+      },
+      {
+        "key": "castle:ritual_stack1",
+        "value": false
+      },
+      {
+        "key": "castle:ritual_stack2",
+        "value": false
+      },
+      {
+        "key": "world:egg_refused",
+        "value": false
+      },
+      {
+        "key": "day2:done_terrace",
+        "value": false
+      },
+      {
+        "key": "day2o:done_boar",
+        "value": false
+      },
+      {
+        "key": "castle:audience",
+        "value": false
+      },
+      {
+        "key": "fight:guard_won",
+        "value": false
+      },
+      {
+        "key": "study:safe_opened",
+        "value": false
+      },
+      {
+        "key": "item:broken_cocoon",
+        "value": false
+      },
+      {
+        "key": "item:wing",
+        "value": false
+      },
+      {
+        "key": "world:sealed",
+        "value": false
+      },
+      {
+        "key": "day2:roof_once",
+        "value": false
+      },
+      {
+        "key": "night:done_terrace",
+        "value": false
+      }
+    ],
+    "processes": []
+  },
+  "world_policy": "portable",
+  "recommended_world_id": "butterfly_manor_mengdie",
+  "tutorial": {
+    "name": "蝶之乡·梦蝶",
+    "summary": "郝曼子爵寄来一张邀请函，请你们去蝶之乡做客一周。八年前起，赴约的客人回来都说他慷慨体面，一个个精神得不像出过远门。"
+  }
+}
